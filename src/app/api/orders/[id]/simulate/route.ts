@@ -1,0 +1,2 @@
+import { getOrder,markOrderPaid } from "@/lib/db";
+export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;const order=getOrder(id);if(!order)return Response.json({error:"Order not found"},{status:404});if(new Date(order.quote_expires_at)<new Date())return Response.json({error:"Quote expired"},{status:410});const paid=markOrderPaid(id,`0xTEST${crypto.randomUUID().replaceAll("-","")}`);return Response.json({order:paid})}

@@ -1,0 +1,77 @@
+{
+  "brand": "KOZAK//SYNTH",
+  "collection": "RELICS//OF//RETURN",
+  "tagline": "What was broken remembers how to shine.",
+  "status": "release_preparation",
+  "planned_master_profile": {
+    "format": "PNG",
+    "color_space": "sRGB",
+    "bit_depth": 8,
+    "dpi": 300,
+    "dimensions": [6000, 7500],
+    "orientation": "vertical",
+    "aspect_ratio": "4:5"
+  },
+  "artworks": [
+    {
+      "number": 1,
+      "slug": "heart-repair",
+      "title": "HEART — REPAIR",
+      "theme": "Damage remembered, function restored",
+      "source_filename": "Znovuzrozené-mechanické-srdce.png",
+      "source_dimensions": [1122, 1402],
+      "source_sha256": "6f7e9e27ae9e4d60f790109e88040521b24214632c045eac3e8c8e3d60fe87f6",
+      "preview": "artworks/relics-of-return/heart-repair.webp"
+    },
+    {
+      "number": 2,
+      "slug": "compass-direction",
+      "title": "COMPASS — DIRECTION",
+      "theme": "A bearing found again",
+      "source_filename": "Kompas-znovunalezeného-směru.png",
+      "source_dimensions": [1122, 1402],
+      "source_sha256": "a0015630e667b49415c8e8ad51b804a08de3e3daeb7689f65960267238766fe3",
+      "preview": "artworks/relics-of-return/compass-direction.webp"
+    },
+    {
+      "number": 3,
+      "slug": "key-access",
+      "title": "KEY — ACCESS",
+      "theme": "A path that was once closed",
+      "source_filename": "Opravený-klíč-k-novým-cestám.png",
+      "source_dimensions": [1004, 1567],
+      "source_sha256": "ee2e363568d1afd23a2d49dd6207c9619366c77ce0f4ecf303e4b6c3d5124a37",
+      "preview": "artworks/relics-of-return/key-access.webp"
+    },
+    {
+      "number": 4,
+      "slug": "lantern-hope",
+      "title": "LANTERN — HOPE",
+      "theme": "A living light protected within",
+      "source_filename": "Mechanická-lucerrna-naděje.png",
+      "source_dimensions": [1122, 1402],
+      "source_sha256": "012e49ec0bd65df543cf10e2c8fd6b5a4fdb8ad4b764cd2d3bcb61f5f387f661",
+      "preview": "artworks/relics-of-return/lantern-hope.webp"
+    },
+    {
+      "number": 5,
+      "slug": "clock-time",
+      "title": "CLOCK — TIME",
+      "theme": "Time that is no longer lost",
+      "source_filename": "Obnovené-mechanické-hodiny.png",
+      "source_dimensions": [1024, 1535],
+      "source_sha256": "11abd7b4609a16e8b9e1ed602d744785cb41f52c7a2a5f0d3436c361f995b770",
+      "preview": "artworks/relics-of-return/clock-time.webp"
+    },
+    {
+      "number": 6,
+      "slug": "seed-beginning",
+      "title": "SEED — BEGINNING",
+      "theme": "New life opening from a rebuilt shell",
+      "source_filename": "Mechanické-semínko-nového-začátku.png",
+      "source_dimensions": [1122, 1402],
+      "source_sha256": "89a634edafbf7de1442bd35a9842347334c2d1ee15e995b1aec00220b5e0b4c2",
+      "preview": "artworks/relics-of-return/seed-beginning.webp"
+    }
+  ]
+}

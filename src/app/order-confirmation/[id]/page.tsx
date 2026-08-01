@@ -1,0 +1,7 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { getOrder } from "@/lib/db";
+import { getArtwork,licenses } from "@/lib/artworks";
+import { TestPaymentButton } from "./test-payment-button";
+export const dynamic="force-dynamic";
+export default async function Confirmation({params}:{params:Promise<{id:string}>}){const {id}=await params;const order=getOrder(id);if(!order)notFound();const art=getArtwork(order.artwork_slug)!;const license=licenses.find(l=>l.id===order.license_id)!;return <main className="success"><p className="section-label">ORDER / {order.status.toUpperCase()}</p><h1>{order.status==="paid"?"The signal is yours.":"Order reserved."}</h1><p>{art.title} · {license.name} · {order.crypto_amount} USDC on {order.blockchain}</p><div className="code">ORDER ID: {order.id}<br/>QUOTE EXPIRES: {order.quote_expires_at}<br/>TX: {order.tx_hash||"Not yet confirmed"}<br/>LICENCE ID: {order.license_issue_id||"Issued after confirmation"}</div>{order.status!=="paid"?<TestPaymentButton orderId={order.id}/>:<div className="actions"><Link className="button primary" href={`/api/certificate/${order.id}`}>DOWNLOAD CERTIFICATE PDF</Link><Link className="button ghost" href={`/api/download/${order.id}`}>DOWNLOAD TEST PACKAGE</Link></div>}<p style={{marginTop:25,color:"#9ca39e",lineHeight:1.7}}>In production, payment confirmation will arrive from a signature-verified provider webhook and the download link will expire.</p></main>}

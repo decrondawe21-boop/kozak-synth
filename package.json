@@ -3,18 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "npm run verify:canonical && npm --prefix vzor/silver-main run dev",
+    "build": "npm run verify:canonical && npm --prefix vzor/silver-main run build",
+    "start": "npm run verify:canonical && npm --prefix vzor/silver-main run start",
+    "lint": "npm --prefix vzor/silver-main run lint",
+    "verify": "npm run verify:canonical && npm --prefix vzor/silver-main run verify",
+    "verify:canonical": "node scripts/verify-canonical-app.mjs",
+    "protect:previews": "node scripts/protect-previews.mjs",
+    "sync:storefront-art": "node scripts/sync-protected-previews.mjs",
+    "legacy:dev": "next dev",
+    "legacy:build": "next build"
   },
   "dependencies": {
+    "better-sqlite3": "^13.0.2",
     "next": "16.2.12",
+    "pdf-lib": "^1.17.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -1,0 +1,85 @@
+{
+  "brand": "KOZAK//SYNTH",
+  "collection": "TEMNÁ//BALADA",
+  "tagline": "Old legends do not sleep.",
+  "status": "release_preparation",
+  "verification_scope": "The SHA-256 values identify the supplied 1024 x 1536 source PNG files. No final sale-master binaries were present during web integration.",
+  "source_profile": {
+    "format": "PNG",
+    "color_mode": "24-bit RGB",
+    "dpi": 96,
+    "dimensions": [1024, 1536],
+    "orientation": "vertical",
+    "aspect_ratio": "2:3"
+  },
+  "planned_master_profile": {
+    "format": "PNG",
+    "color_space": "sRGB",
+    "bit_depth": 8,
+    "dpi": 300,
+    "dimensions": null,
+    "status": "decision_pending"
+  },
+  "artworks": [
+    {
+      "number": 1,
+      "slug": "bludicka-false-light",
+      "title": "BLUDIČKA — SVĚTLO, KTERÉ LŽE",
+      "theme": "Guidance that deliberately leads astray",
+      "source_filename": "BLUDIČKA-SVĚTLO-KTERÉ-LŽE.png",
+      "source_dimensions": [1024, 1536],
+      "source_sha256": "03ce85cd2fc1a69bf4538ee2c13656e174f423072481c540179b2ddb86308711",
+      "preview": "artworks/temna-balada/bludicka-false-light.webp"
+    },
+    {
+      "number": 2,
+      "slug": "bosorka-thorn-heart",
+      "title": "BOSORKA — SRDCE V TRNÍ",
+      "theme": "Desire protected until protection becomes a prison",
+      "source_filename": "BOSORKA-SRDCE-V-TRNÍ.png",
+      "source_dimensions": [1024, 1536],
+      "source_sha256": "2e21941ffac8fe4d3e701b14489b53f1372f86879ca3b3c1604965676b1853a0",
+      "preview": "artworks/temna-balada/bosorka-thorn-heart.webp"
+    },
+    {
+      "number": 3,
+      "slug": "mora-empty-bed",
+      "title": "MORA — U PRÁZDNÉ POSTELE",
+      "theme": "Grief returning to a place where someone is missing",
+      "source_filename": "MORANA-MORA-U-PRÁZDNÉ-POSTELE.png",
+      "source_dimensions": [1024, 1536],
+      "source_sha256": "13debec6cacd85913a4ad1da66886536c427dff758299f695f6346045f8471e8",
+      "preview": "artworks/temna-balada/mora-empty-bed.webp"
+    },
+    {
+      "number": 4,
+      "slug": "polednice-noon-oath",
+      "title": "POLEDNICE — POLEDNÍ PŘÍSAHA",
+      "theme": "Judgment beneath the merciless noon sun",
+      "source_filename": "POLEDNICE-POLEDNÍ-PŘÍSAHA-V-ŽITNÉM-POLI.png",
+      "source_dimensions": [1024, 1536],
+      "source_sha256": "7b7fb8415a8675135e2440e3cdea90888b9d02f11c8db689783f072df213827a",
+      "preview": "artworks/temna-balada/polednice-noon-oath.webp"
+    },
+    {
+      "number": 5,
+      "slug": "bila-pani-eternal-waiting",
+      "title": "BÍLÁ PANÍ — VĚČNÉ ČEKÁNÍ",
+      "theme": "A promise surviving the person who made it",
+      "source_filename": "BÍLÁ-PANÍ-VĚČNÉ-ČEKÁNÍ.png",
+      "source_dimensions": [1024, 1536],
+      "source_sha256": "ab1fe4127d705d07692048710df1a06e8d349653d165300ef313c7510284f176",
+      "preview": "artworks/temna-balada/bila-pani-eternal-waiting.webp"
+    },
+    {
+      "number": 6,
+      "slug": "rusalka-bride-of-depths",
+      "title": "RUSALKA — NEVĚSTA HLUBINY",
+      "theme": "Longing suspended between the living world and the water below",
+      "source_filename": "RUSALKA-NEVĚSTA-HLUBINY-ZA-MĚSÍČNÍHO-SVITU.png",
+      "source_dimensions": [1024, 1536],
+      "source_sha256": "b179fc93d715ce6897e599861db8dbae20d7fb080c499fd86348a3a4ceb760d7",
+      "preview": "artworks/temna-balada/rusalka-bride-of-depths.webp"
+    }
+  ]
+}

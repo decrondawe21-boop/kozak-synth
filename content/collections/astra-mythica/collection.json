@@ -1,0 +1,85 @@
+{
+  "brand": "KOZAK//SYNTH",
+  "collection": "ASTRA//MYTHICA",
+  "tagline": "Where the impossible learned to orbit.",
+  "status": "sale_master_record_supplied",
+  "aspect_ratio": "4:5 portrait",
+  "resolution_claim": "6000 x 7500 px",
+  "master_profile": {
+    "format": "PNG",
+    "color_space": "sRGB",
+    "bit_depth": 8,
+    "dpi": 300,
+    "print_size_inches": [20, 25],
+    "upscale": "UpscalerJS ESRGAN Medium, 4x, 256 px patches, 16 px context padding"
+  },
+  "verification_scope": "Master specifications and hashes are taken from the supplied collection record. SALE_MASTERS binaries were not present during web integration and were not independently re-hashed.",
+  "artworks": [
+    {
+      "number": 1,
+      "slug": "awakening",
+      "title": "AWAKENING",
+      "motif": "Moon Dragon",
+      "theme": "Mythic power returning to motion",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/01_AWAKENING_MOON_DRAGON_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/01_AWAKENING_MOON_DRAGON_SALE_MASTER_6000x7500.png",
+      "sha256": "e4a37cf1484e5d18ac1c932d7539fd73954f5b9a3ab3d7631f7e277c2c36e418"
+    },
+    {
+      "number": 2,
+      "slug": "voyage",
+      "title": "VOYAGE",
+      "motif": "Star Whale",
+      "theme": "Crossing impossible distance with calm",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/02_VOYAGE_STAR_WHALE_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/02_VOYAGE_STAR_WHALE_SALE_MASTER_6000x7500.png",
+      "sha256": "3131d00027128091035f0361fb5e20c079955bfe911e9a009170fbec10aa6f42"
+    },
+    {
+      "number": 3,
+      "slug": "courage",
+      "title": "COURAGE",
+      "motif": "Void Knight",
+      "theme": "Stillness before the unknown",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/03_COURAGE_VOID_KNIGHT_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/03_COURAGE_VOID_KNIGHT_SALE_MASTER_6000x7500.png",
+      "sha256": "f4f001151e24043d1949d627e64255ffcece3c3a22c6ecc52973bc8e6a24c12c"
+    },
+    {
+      "number": 4,
+      "slug": "haven",
+      "title": "HAVEN",
+      "motif": "Astral Citadel",
+      "theme": "Refuge beyond distance",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/04_HAVEN_ASTRAL_CITADEL_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/04_HAVEN_ASTRAL_CITADEL_SALE_MASTER_6000x7500.png",
+      "sha256": "1db7b9534225270031624e966f1806cb36c049308a576d67290d48864a0e2a82"
+    },
+    {
+      "number": 5,
+      "slug": "creation",
+      "title": "CREATION",
+      "motif": "World Tree",
+      "theme": "Life arranging chaos into meaning",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/05_CREATION_WORLD_TREE_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/05_CREATION_WORLD_TREE_SALE_MASTER_6000x7500.png",
+      "sha256": "6810ae10ef61c27a4fc2e93d3dd07b79b3df63ea78de2cbc41b25d96c8429afe"
+    },
+    {
+      "number": 6,
+      "slug": "return",
+      "title": "RETURN",
+      "motif": "Last Gate",
+      "theme": "The way home after the cosmic journey",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/06_RETURN_LAST_GATE_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/06_RETURN_LAST_GATE_SALE_MASTER_6000x7500.png",
+      "sha256": "a58caf7d061059345f342b971ac02576143380f3b162f5f686ee98dd9ca428ff"
+    }
+  ]
+}
