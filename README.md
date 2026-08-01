@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KOZAK//SYNTH
 
-## Getting Started
+International digital-art storefront operated by **David Kozák International, s.r.o.**
 
-First, run the development server:
+## Canonical application
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The only production storefront is:
+
+```text
+vzor/silver-main
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It is the current Once UI implementation with five collections and 30 artworks. Root-level npm commands delegate to this application and run a canonical-target guard first.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The older root Next.js application remains available only as a preserved prototype through explicit `legacy:*` commands. It is not the deployment target.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local development
 
-## Learn More
+Requirements: Node.js 20.9+ and npm.
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+npm --prefix vzor\silver-main install
+Copy-Item vzor\silver-main\.env.example vzor\silver-main\.env.local
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Useful commands from the repository root:
 
-## Deploy on Vercel
+```powershell
+npm run verify
+npm run lint
+npm run build
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Preserved prototype commands:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+npm run legacy:dev
+npm run legacy:build
+```
+
+## Current catalogue
+
+| No. | Collection | Release state | Public works |
+|---:|---|---|---:|
+| 01 | THE WAY BACK | Concept masters; final release exports pending | 6 |
+| 02 | ANIMALIA//CORE | Master record supplied; binaries must be validated before sale | 6 |
+| 03 | RELICS//OF//RETURN | Release preparation; final masters pending | 6 |
+| 04 | ASTRA//MYTHICA | Master record supplied; binaries must be validated before sale | 6 |
+| 05 | TEMNÁ//BALADA | Release preparation; final masters pending | 6 |
+
+Only permanently watermarked previews and approved public collection records belong in `public`. `SALE_MASTERS` and clean source images must remain outside every deployment.
+
+## Release source of truth
+
+The machine-readable release registry is:
+
+```text
+vzor/silver-main/content/release-registry.json
+```
+
+It owns collection order, artwork slugs, display metadata, preview paths, fingerprint scope, release status and commercial release gates. Prices, edition sizes and licence IDs intentionally remain unset until approved by the operator.
+
+Validation fails when:
+
+- the registry does not contain exactly five collections and 30 unique works;
+- a preview or certificate template is missing;
+- a public path references a sale master;
+- a SHA-256 value is malformed;
+- an artwork is marked available while sales are disabled;
+- sales are enabled without price, edition size, licence and cleared decisions.
+
+## Domains
+
+- Canonical: `https://synth.david-kozak.com`
+- Redirect: `https://art.dk-i.cz`
+- Reserved: `d-international.eu`
+
+The canonical URL comes from `NEXT_PUBLIC_SITE_URL`; a future domain change requires only an environment update and redeploy.
+
+## Deployment
+
+For Vercel, set the project **Root Directory** to `vzor/silver-main`. Do not configure a second project for the preserved root prototype. See [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+## Production boundary
+
+The storefront is a catalogue and protected-preview experience. Production sales must remain disabled until final master binaries, licences, editions, prices, legal/tax review, payment-provider approval, private storage and signed delivery are complete.
+
+See [OPEN-ITEMS.md](./OPEN-ITEMS.md) for the release checklist and [ARTWORK-PROTECTION.md](./ARTWORK-PROTECTION.md) for the preview protection model.

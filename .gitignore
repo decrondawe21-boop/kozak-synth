@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/output/
+/tmp/
+**/output/playwright/
 
 # next.js
 /.next/
@@ -23,6 +26,11 @@
 # misc
 .DS_Store
 *.pem
+.data/
+.playwright-cli/
+/private/preview-sources/
+**/SALE_MASTERS/**
+**/UPSCALE_QA/**
 
 # debug
 npm-debug.log*
@@ -32,6 +40,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!**/.env.example
 
 # vercel
 .vercel

@@ -1,0 +1,90 @@
+import { access, readFile } from "node:fs/promises"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const appRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const publicRoot = path.join(appRoot, "public")
+const registryPath = path.join(appRoot, "content", "release-registry.json")
+const registry = JSON.parse(await readFile(registryPath, "utf8"))
+
+const expectedCollections = ["the-way-back", "animalia-core", "relics-of-return", "astra-mythica", "temna-balada"]
+const allowedStatuses = new Set(["concept", "available", "edition-pending"])
+const allowedFingerprintScopes = new Set(["local-source", "supplied-master-record"])
+const slugs = new Set()
+const failures = []
+
+const requireCondition = (condition, message) => {
+  if (!condition) failures.push(message)
+}
+
+requireCondition(registry.schemaVersion === 1, "schemaVersion must be 1")
+requireCondition(registry.brand === "KOZAK//SYNTH", "brand must be KOZAK//SYNTH")
+requireCondition(registry.operator === "David Kozák International, s.r.o.", "operator is incorrect")
+requireCondition(registry.canonicalApp === "vzor/silver-main", "canonicalApp is incorrect")
+requireCondition(registry.canonicalUrlEnv === "NEXT_PUBLIC_SITE_URL", "canonicalUrlEnv is incorrect")
+requireCondition(Array.isArray(registry.collections), "collections must be an array")
+requireCondition(registry.collections?.length === 5, "registry must contain exactly five collections")
+
+for (const [collectionIndex, collection] of (registry.collections ?? []).entries()) {
+  const location = `collections[${collectionIndex}]`
+  requireCondition(collection.id === expectedCollections[collectionIndex], `${location} has incorrect order or id`)
+  requireCondition(collection.number === String(collectionIndex + 1).padStart(2, "0"), `${location} has incorrect number`)
+  requireCondition(Array.isArray(collection.artworks) && collection.artworks.length === 6, `${location} must contain six artworks`)
+  requireCondition(collection.commerce?.currency === "EUR", `${location} commerce currency must be EUR`)
+  requireCondition(typeof collection.commerce?.saleEnabled === "boolean", `${location} saleEnabled must be boolean`)
+  requireCondition(Array.isArray(collection.commerce?.requiredDecisions), `${location} requiredDecisions must be an array`)
+
+  if (collection.commerce?.saleEnabled) {
+    requireCondition(Number.isFinite(collection.commerce.price) && collection.commerce.price > 0, `${location} needs a positive price before sale`)
+    requireCondition(Number.isInteger(collection.commerce.editionSize) && collection.commerce.editionSize > 0, `${location} needs an edition size before sale`)
+    requireCondition(collection.commerce.licenceIds?.length > 0, `${location} needs at least one licence before sale`)
+    requireCondition(collection.commerce.requiredDecisions.length === 0, `${location} still has unresolved sale decisions`)
+  }
+
+  const certificatePath = path.join(appRoot, ...collection.commerce.certificateTemplate.split("/"))
+  try {
+    await access(certificatePath)
+  } catch {
+    failures.push(`${location} certificate template is missing: ${collection.commerce.certificateTemplate}`)
+  }
+
+  if (collection.recordUrl) {
+    const recordPath = path.join(publicRoot, ...collection.recordUrl.replace(/^\//, "").split("/"))
+    try {
+      await access(recordPath)
+    } catch {
+      failures.push(`${location} public collection record is missing: ${collection.recordUrl}`)
+    }
+  }
+
+  for (const [artworkIndex, artwork] of (collection.artworks ?? []).entries()) {
+    const artworkLocation = `${location}.artworks[${artworkIndex}]`
+    requireCondition(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(artwork.slug), `${artworkLocation} has an invalid slug`)
+    requireCondition(!slugs.has(artwork.slug), `${artworkLocation} duplicates slug ${artwork.slug}`)
+    slugs.add(artwork.slug)
+    requireCondition(allowedStatuses.has(artwork.status), `${artworkLocation} has an invalid status`)
+    requireCondition(allowedFingerprintScopes.has(artwork.fingerprintScope), `${artworkLocation} has an invalid fingerprintScope`)
+    requireCondition(/^[a-f0-9]{64}$/.test(artwork.fingerprint), `${artworkLocation} has an invalid SHA-256 fingerprint`)
+    requireCondition(artwork.preview.startsWith("/"), `${artworkLocation} preview must be root-relative`)
+    requireCondition(!/SALE_MASTERS|_SALE_MASTER_/i.test(artwork.preview), `${artworkLocation} exposes a sale-master path`)
+    requireCondition(artwork.status !== "available" || collection.commerce.saleEnabled, `${artworkLocation} is available while sales are disabled`)
+    requireCondition(artwork.fingerprintScope !== "supplied-master-record" || Boolean(artwork.verificationNote), `${artworkLocation} must explain supplied-record verification scope`)
+
+    const previewPath = path.join(publicRoot, ...artwork.preview.replace(/^\//, "").split("/"))
+    try {
+      await access(previewPath)
+    } catch {
+      failures.push(`${artworkLocation} preview is missing: ${artwork.preview}`)
+    }
+  }
+}
+
+requireCondition(slugs.size === 30, `registry must contain 30 unique artwork slugs, found ${slugs.size}`)
+requireCondition(!slugs.has("system-error"), "retired AFTER SYSTEM artwork remains in registry")
+
+if (failures.length) {
+  throw new Error(`Release registry validation failed:\n- ${failures.join("\n- ")}`)
+}
+
+const unresolved = registry.collections.reduce((total, collection) => total + collection.commerce.requiredDecisions.length, 0)
+console.log(`Verified release registry: ${registry.collections.length} collections, ${slugs.size} artworks, ${unresolved} explicit release decisions remain.`)

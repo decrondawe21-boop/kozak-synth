@@ -1,0 +1,134 @@
+{
+  "art/after-system.webp": {
+    "sourceSha256": "00e42716dc73ba8c6a5d1440f570d46e0433ffac346811f76059ea0298bf9e51",
+    "outputSha256": "49e1f4086c13204d7e4bee973da3fb7d2e144bb904e876d0c2c129ad94d5e551"
+  },
+  "art/emerald-signal.webp": {
+    "sourceSha256": "2e11d44ca759a51736279c521f642ec529e4f0c066efcf540dbea9bf252d8d52",
+    "outputSha256": "d8a46a1d7cb6bbe79206be5ef9733acb94500abaf7e4ceb5989136b9cb0326e0"
+  },
+  "art/the-way-back.webp": {
+    "sourceSha256": "7827b75b7d70b8a1c5ce1795a2b45b036af6c0871ffcb64af116e9a7db849996",
+    "outputSha256": "60d1b1bea9c7d0e6c2bab78014411db36ad53302a257ae09703514a2dc3ab9e0"
+  },
+  "artworks/the-way-back/between-names.webp": {
+    "sourceSha256": "1c8297a47af2b2d3679c6e12d66885d5425f37fc29940bf994a11b559425d7c9",
+    "outputSha256": "aba5098845cd87ab2ee3f5f3890349a2b05c793205cba6fcb55e73dc7810ff9d"
+  },
+  "artworks/the-way-back/exit-light.webp": {
+    "sourceSha256": "c1367b4ac2792a83857ab5aab64ca32351035390abe4d077276e07ca8066cc85",
+    "outputSha256": "96f98cf12a08553309c43caeca82e6bd3242474c6e92e554e689ae5e5365b0f8"
+  },
+  "artworks/the-way-back/first-morning.webp": {
+    "sourceSha256": "2808bf69bfb258c815433d8d48d5efaf27270f47e738bc36f6e0af2ec347bfc0",
+    "outputSha256": "6c9df9c058cf5a6358a609a1fdfdde013b643f939bb7e3fc766962fc2a2239d3"
+  },
+  "artworks/the-way-back/homeward.webp": {
+    "sourceSha256": "a551ed8a2529eb0affae1ad7d14beebfc42056520df34cb1e0c027bfcc67ba99",
+    "outputSha256": "13dcf0f82c9c51cec4ad54f9cfcf6c1a3b2f4ba69cc275c551a4b19a818f4188"
+  },
+  "artworks/the-way-back/open-gate.webp": {
+    "sourceSha256": "a80525af72fb22b767a38464d2e40b1ef640061e81267a9321a1f20d2f073bd8",
+    "outputSha256": "cc88a837a8b1698e791806d88436dc52cf504a02fd272d22aba4effe88a166b1"
+  },
+  "artworks/the-way-back/root-through-concrete.webp": {
+    "sourceSha256": "1aab01ffffef44e08e5bde318fc840ec8f33688d6e7cfd286a13e4284c5f5637",
+    "outputSha256": "c64710e73910656bf9214989822d0ac58fc0d6ef9deae701eb80b3ad7fb18829"
+  },
+  "artworks/animalia-core/adaptation.webp": {
+    "sourceSha256": "b727a9e8a2714efda76b111718e8c8dbe618e332511cd6afcf0a181d135fb71d",
+    "outputSha256": "e2bdadfeabfa5df58421ce9fb18510529b4be75e808a7e5a1c2c58d43c4376dd"
+  },
+  "artworks/animalia-core/belonging.webp": {
+    "sourceSha256": "966b34166a455d68a2c3c651bdca774c8cb200fad94487cc495481e1015babe9",
+    "outputSha256": "52134e90c736990ffaf4cfa1e0ed1d86992fc7343b0ba45f8d3a65e8bdde9b20"
+  },
+  "artworks/animalia-core/endurance.webp": {
+    "sourceSha256": "5720afdd738cc1bd37c36c54b8e88cf84c4313705d15b4ba162024f82dfd7976",
+    "outputSha256": "0da5e2364d82a38e9cdcc7257c680f87448b4f8f0b3b653476c85f426667c332"
+  },
+  "artworks/animalia-core/pulse.webp": {
+    "sourceSha256": "5888fbb431b8d26f27537a139d9b782993ccbd05a80822669202c8002e4fc7fd",
+    "outputSha256": "09ef33152baa456c900a655491cddb6c44be0f7089180b1384fa23e45dee6099"
+  },
+  "artworks/animalia-core/renewal.webp": {
+    "sourceSha256": "c8980732ad070cebab76852aa60eb4fcfe830aaaa75d5ca71f40642ad711b62b",
+    "outputSha256": "972f6097be6daeb1691ca711668d92137e34bdb83da2e15e2ef73c69885eb8a3"
+  },
+  "artworks/animalia-core/vision.webp": {
+    "sourceSha256": "2dbbf6bc85b91b5de6ad1f66e5ce6f8942d444112e7aea78d7e674248312e389",
+    "outputSha256": "8b173550a40b3c14620065318be546a673424e478021400dd8b01b6d00710020"
+  },
+  "artworks/relics-of-return/clock-time.webp": {
+    "sourceSha256": "68abc7a1fa5cce3a376d9284dfc79d4963f826f0ececf152fa99c7d249ce1f8a",
+    "outputSha256": "380c2b36107a47b5279b9ad8e83c7e0ee13ae1863fd6c86c1f4488df29c60484"
+  },
+  "artworks/relics-of-return/compass-direction.webp": {
+    "sourceSha256": "a9dff70d5c3633f625910243cac3130220399af0266755aebf89b1d21ed3893e",
+    "outputSha256": "60b53c8de206255cc9fa396880dcdb5438b9d1ea1519724490f71514fd49bff9"
+  },
+  "artworks/relics-of-return/heart-repair.webp": {
+    "sourceSha256": "eccda4ae36915dee27b11f2be13bfcc4162b539416c3f7d54a22ad199de12562",
+    "outputSha256": "78c2ad81a3fc2c21ec3d1d092fd0321d298ae8d5d58556adef4e3ee47752cdcb"
+  },
+  "artworks/relics-of-return/key-access.webp": {
+    "sourceSha256": "2aee0a0d826bfac7e595dffd63af5af345e35da986f905870d32fbf6e940ad66",
+    "outputSha256": "719f4257f6ff253f99e27bcd90036ab67b3942e3d849659b804e1c63b8d19816"
+  },
+  "artworks/relics-of-return/lantern-hope.webp": {
+    "sourceSha256": "d09580a1677f706073bd9f075976fbde1f184e24ecf0ebbe1611be3bfa2dc3fb",
+    "outputSha256": "b5e9c0838d8f6a82d31ee22b83d87e0ad0d07e26dfe3e7d7e43b17229378d519"
+  },
+  "artworks/relics-of-return/seed-beginning.webp": {
+    "sourceSha256": "05f5135d23813adf3e96c01f329cfae1df8fb57bbcedf74bd6cbf70193f0a978",
+    "outputSha256": "bca5bf216605e692cb6f38d770323704a20e7842bc0eae0d4d05a6a0772a620a"
+  },
+  "collections/astra-mythica/WEB_PREVIEWS/01_AWAKENING_MOON_DRAGON_WEB_PREVIEW_1600.jpg": {
+    "sourceSha256": "3174f574d0c922dd1141b364947ac9372fe77081d517b18e245112f183352610",
+    "outputSha256": "edf0b7bd8a4729d2b9f1c209c8f2f2d8c2007e2f5ad11d19a93a427135c782b5"
+  },
+  "collections/astra-mythica/WEB_PREVIEWS/02_VOYAGE_STAR_WHALE_WEB_PREVIEW_1600.jpg": {
+    "sourceSha256": "e9a235da85ac91fa6964f8fce613fd78e218bb8095044df57f0923722040d059",
+    "outputSha256": "3f5e4af2771c1fd90a986b25ca3f77dc6983d5f6e5e13fe8d4fa5554f727b1ba"
+  },
+  "collections/astra-mythica/WEB_PREVIEWS/03_COURAGE_VOID_KNIGHT_WEB_PREVIEW_1600.jpg": {
+    "sourceSha256": "574f68d34629e834b85a5a51f1366d3ccb9ef3581bad51e9f5cc54991561d955",
+    "outputSha256": "6a3c832ba4d6e691e8d50088c512e53da169dfa86a22c958f2d1bf204379dc39"
+  },
+  "collections/astra-mythica/WEB_PREVIEWS/04_HAVEN_ASTRAL_CITADEL_WEB_PREVIEW_1600.jpg": {
+    "sourceSha256": "d551229e31d8e3b1c145417387794abe1eb1e342cbd479a09444ae45dd101a82",
+    "outputSha256": "21de7a3c8d32b5c97dd851087d6d299d94632f77f16f03e1d3be000ada6f74e7"
+  },
+  "collections/astra-mythica/WEB_PREVIEWS/05_CREATION_WORLD_TREE_WEB_PREVIEW_1600.jpg": {
+    "sourceSha256": "6d402bd77daefcb7da0b084ff71ccabf4303c242a8e5e2e57a8b4779192fc573",
+    "outputSha256": "9f54daf0dc5bb71c675a4cd15a7971e6a6e151c24b940ca603fd991e2edb3875"
+  },
+  "collections/astra-mythica/WEB_PREVIEWS/06_RETURN_LAST_GATE_WEB_PREVIEW_1600.jpg": {
+    "sourceSha256": "8f1d7902bd1e04f833d909d4b75b5bd031910aa883536c63e5fdb0c040b350dd",
+    "outputSha256": "dc8f5b08bfa821bcdceed2d0f9b2368293ebbc9ba55aed9870d75fe775bcd54a"
+  },
+  "artworks/temna-balada/bila-pani-eternal-waiting.webp": {
+    "sourceSha256": "cef8448e08c9ba9548dd44aac893c6944745f8ad91e6cebbbec6523dc2b7a4ee",
+    "outputSha256": "39c45d72cb820e360f5cacc8a16f96cb5a78deeed0bf5b077f49a2072a32f0f9"
+  },
+  "artworks/temna-balada/bludicka-false-light.webp": {
+    "sourceSha256": "4359d435f639ddd9eed3245426c2d4388b853baabb53698d203f0cb7cc6f01ed",
+    "outputSha256": "3125aaad6f180a91fdbe7a23c5f5e57364ab8a373be852a41a422874de74d650"
+  },
+  "artworks/temna-balada/bosorka-thorn-heart.webp": {
+    "sourceSha256": "563e852beb2fc96e9805415fcce2ef0b7c4863bb45a64a5faef7a2c5787df0e2",
+    "outputSha256": "4d3adc4e3690e4671416201d0958aac66320b687947b0efff9d27719747923e3"
+  },
+  "artworks/temna-balada/mora-empty-bed.webp": {
+    "sourceSha256": "02c11fa00a143e8114af506fe2e096316bc0e90c074060be4bf9d0cefc294d77",
+    "outputSha256": "56c9870b632a3d96c9f5ce6b8d983de7be1330404096ffa097eb960a5bfa928a"
+  },
+  "artworks/temna-balada/polednice-noon-oath.webp": {
+    "sourceSha256": "bb1f700dc923903cfd3de135026867f3cd1602589f87fa2bd78298cf06008028",
+    "outputSha256": "e470d8fa51380b8056ba3101fe6c712a6b47b2b52166293401bbe4f095d30b15"
+  },
+  "artworks/temna-balada/rusalka-bride-of-depths.webp": {
+    "sourceSha256": "96b6232e62fe17c706358e973e19b3adba9c830a9a259dc6b585237d19214644",
+    "outputSha256": "766031627afbcab3f4ec153b8991c4ef453a7e2425f9e5fa3c6fc2f4870ba283"
+  }
+}
