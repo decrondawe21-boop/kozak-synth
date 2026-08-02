@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { Column } from "@once-ui-system/core/components/Column"
 import { FlipFx } from "@once-ui-system/core/components/FlipFx"
 import { Text } from "@once-ui-system/core/components/Text"
@@ -26,7 +27,13 @@ export default function HeroImageFlip({
       timing={900}
       front={
         <div className="portrait-flip-face portrait-flip-front">
-          <img src={imageUrl} alt={imageAlt} />
+          <Image
+            src={imageUrl}
+            alt={imageAlt}
+            fill
+            priority
+            sizes="(max-width: 920px) 100vw, 56vw"
+          />
           <span>{frontLabel}</span>
         </div>
       }

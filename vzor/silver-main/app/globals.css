@@ -4010,6 +4010,87 @@ button.admin-sidebar6-link {
   width: 100%;
 }
 
+.synth-holo-accessible {
+  --holo-x: 50%;
+  --holo-y: 50%;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.synth-holo-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.synth-holo-burn,
+.synth-holo-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.synth-holo-burn {
+  background: radial-gradient(circle at var(--holo-x) var(--holo-y), rgba(53,242,154,.16), transparent 38%);
+  mix-blend-mode: color-dodge;
+}
+
+.synth-holo-shine {
+  background:
+    radial-gradient(circle at var(--holo-x) var(--holo-y), rgba(255,255,255,.22), transparent 24%),
+    linear-gradient(115deg, transparent 18%, rgba(53,242,154,.11) 44%, rgba(169,241,214,.16) 51%, transparent 76%);
+  mix-blend-mode: screen;
+}
+
+.synth-holo-accessible:hover .synth-holo-burn {
+  opacity: .7;
+}
+
+.synth-holo-accessible:hover .synth-holo-shine {
+  opacity: .85;
+}
+
+.synth-checkout-gates {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+}
+
+.synth-checkout-gates > div {
+  padding: 14px 16px;
+  background: rgba(7,8,9,.9);
+}
+
+.synth-checkout-gates span,
+.synth-checkout-gates b {
+  color: rgba(169,241,214,.68);
+  font: 700 10px/1.4 monospace;
+  letter-spacing: .08em;
+}
+
+.synth-checkout-gates strong {
+  flex: 1;
+  color: rgba(255,255,255,.84);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synth-holo-burn,
+  .synth-holo-shine {
+    display: none;
+  }
+}
+
 .synth-hero-copy h1,
 .synth-page-hero h1,
 .synth-section h2,

@@ -1,18 +1,87 @@
+import type { Metadata } from "next"
 import Link from "next/link"
-import { Heading, Text } from "@once-ui-system/core"
+import { Column, Heading, Row, Text } from "@once-ui-system/core"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
+import { getSynthArtwork, getSynthCollection } from "@/lib/synth-artworks"
 
-export default function CheckoutPage() {
+export const metadata: Metadata = {
+  title: "Checkout readiness",
+  description: "Release and payment readiness for KOZAK//SYNTH acquisitions.",
+  robots: { index: false, follow: false },
+}
+
+type CheckoutPageProps = {
+  searchParams: Promise<{ artwork?: string | string[] }>
+}
+
+const decisionLabels: Record<string, string> = {
+  "final-master-export": "Final sale-master export",
+  "master-binary-validation": "Master binary verification",
+  "master-dimensions": "Final master dimensions",
+  "master-hash": "Final master SHA-256",
+  price: "Approved EUR pricing",
+  "edition-size": "Edition size and numbering",
+  "licence-scope": "Approved licence scope",
+  "legal-approval": "Legal and tax approval",
+  "payment-provider": "Production payment provider",
+}
+
+export default async function CheckoutPage({ searchParams }: CheckoutPageProps) {
+  const params = await searchParams
+  const requestedSlug = Array.isArray(params.artwork) ? params.artwork[0] : params.artwork
+  const artwork = requestedSlug ? getSynthArtwork(requestedSlug) : undefined
+  const collection = artwork ? getSynthCollection(artwork.collection) : undefined
+  const blockers = collection?.commerce.requiredDecisions ?? [
+    "final-master-export",
+    "edition-size",
+    "licence-scope",
+    "legal-approval",
+    "payment-provider",
+  ]
+
   return (
     <SiteFrame>
       <section className="synth-page-hero">
-        <Text as="p" variant="label-default-s" onBackground="brand-medium">CHECKOUT · SAFE PREVIEW</Text>
-        <Heading as="h1" variant="display-strong-xl">PAYMENT FLOW <em>NOT CONNECTED.</em></Heading>
+        <Text as="p" variant="label-default-s" onBackground="brand-medium">CHECKOUT · RELEASE GATE</Text>
+        <Heading as="h1" variant="display-strong-xl">ACQUISITION PAUSED. <em>RELEASE FIRST.</em></Heading>
+        <Text as="p" variant="body-default-l" onBackground="neutral-medium">
+          KOZAK//SYNTH will accept USDC on Base only after the selected work, licence, payment verification and private delivery path have all passed production review.
+        </Text>
+
         <ElectricPanel className="synth-copy-panel">
-          <Text as="p" variant="body-default-l" onBackground="neutral-medium">This reverse-integration branch demonstrates the Silver storefront. It does not collect payment or personal data.</Text>
-          <Text as="p" variant="body-default-m" onBackground="neutral-weak">The production checkout, order database, webhook verification and PDF certificate flow remain in the primary KOZAK//SYNTH application until they are deliberately migrated and audited.</Text>
-          <Link className="secondary-action" href="/collections">RETURN TO COLLECTIONS</Link>
+          <Column gap="20">
+            {artwork && collection ? (
+              <Column gap="8">
+                <Text as="p" variant="label-default-s" onBackground="brand-medium">REQUESTED WORK</Text>
+                <Heading as="h2" variant="heading-strong-xl">{artwork.title}</Heading>
+                <Text as="p" variant="body-default-m" onBackground="neutral-medium">{collection.name} · {artwork.dimensions} · {artwork.status.replace(/-/g, " ").toUpperCase()}</Text>
+              </Column>
+            ) : (
+              <Column gap="8">
+                <Text as="p" variant="label-default-s" onBackground="brand-medium">CATALOGUE STATUS</Text>
+                <Heading as="h2" variant="heading-strong-xl">No work is currently released for sale.</Heading>
+              </Column>
+            )}
+
+            <div className="synth-checkout-gates" aria-label="Requirements before acquisition opens">
+              {blockers.map((decision, index) => (
+                <Row horizontal="between" gap="16" key={decision}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{decisionLabels[decision] ?? decision}</strong>
+                  <b>PENDING</b>
+                </Row>
+              ))}
+            </div>
+
+            <Text as="p" variant="body-default-m" onBackground="neutral-weak">
+              The site does not collect payment details, create a blockchain transaction or promise delivery while these gates remain open.
+            </Text>
+            <Row gap="12" wrap>
+              <Link className="primary-action" href="/kontakt">ASK ABOUT A RELEASE →</Link>
+              <Link className="secondary-action" href="/collections">RETURN TO COLLECTIONS</Link>
+            </Row>
+          </Column>
         </ElectricPanel>
       </section>
     </SiteFrame>

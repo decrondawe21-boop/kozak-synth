@@ -1,8 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
-import { ThemeInit } from "@once-ui-system/core"
 import OnceUiProviders from "@/app/once-ui-providers"
+import OnceUiThemeInit from "@/components/once-ui-theme-init"
 import SynthContentProtection from "@/components/synth-content-protection"
 import {
   createAbsoluteUrl,
@@ -129,9 +129,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
   other: {
@@ -156,7 +161,7 @@ export default function RootLayout({
       className={`${fonts.primary.variable} ${fonts.secondary.variable} ${fonts.tertiary.variable} ${fonts.code.variable}`}
     >
       <head>
-        <ThemeInit config={onceUiTheme} />
+        <OnceUiThemeInit config={onceUiTheme} />
         <Script
           id="browser-extension-hydration-guard"
           strategy="beforeInteractive"

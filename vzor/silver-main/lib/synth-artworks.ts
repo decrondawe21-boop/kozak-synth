@@ -101,3 +101,19 @@ export const synthArtworks: SynthArtwork[] = releaseRegistry.collections.flatMap
 
 export const getSynthArtwork = (slug: string) => synthArtworks.find((artwork) => artwork.slug === slug)
 export const getSynthCollection = (id: SynthCollectionId) => synthCollections.find((collection) => collection.id === id)!
+
+export const isCollectionCommerceReady = (collection: SynthCollection) => {
+  const { commerce } = collection
+
+  return commerce.saleEnabled
+    && Number.isFinite(commerce.price)
+    && Number(commerce.price) > 0
+    && Number.isInteger(commerce.editionSize)
+    && Number(commerce.editionSize) > 0
+    && commerce.licenceIds.length > 0
+    && commerce.requiredDecisions.length === 0
+}
+
+export const canAcquireArtwork = (artwork: SynthArtwork) => (
+  artwork.status === "available" && isCollectionCommerceReady(getSynthCollection(artwork.collection))
+)

@@ -5,7 +5,7 @@ import { Column, Grid, Heading, Row, Text } from "@once-ui-system/core"
 import { notFound } from "next/navigation"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
-import { getSynthArtwork, getSynthCollection, synthArtworks } from "@/lib/synth-artworks"
+import { canAcquireArtwork, getSynthArtwork, getSynthCollection, synthArtworks } from "@/lib/synth-artworks"
 import { createSeoMetadata } from "@/lib/site"
 
 type ArtworkPageProps = { params: Promise<{ slug: string }> }
@@ -33,7 +33,7 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
   const artwork = getSynthArtwork(slug)
   if (!artwork) notFound()
   const collection = getSynthCollection(artwork.collection)
-  const canAcquire = artwork.status === "available"
+  const canAcquire = canAcquireArtwork(artwork)
 
   return (
     <SiteFrame>
@@ -57,7 +57,7 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
             {artwork.verificationNote && <p className="synth-spec-note">{artwork.verificationNote}</p>}
           </ElectricPanel>
           {canAcquire ? (
-            <Link className="primary-action" href="/checkout">ACQUIRE · FROM €19 ↗</Link>
+            <Link className="primary-action" href={`/checkout?artwork=${artwork.slug}`}>ACQUIRE · FROM €19 ↗</Link>
           ) : (
             <ElectricPanel className="synth-status-panel">
               <strong>{artwork.status === "concept" ? "MASTER CONCEPT · NOT FOR SALE" : artwork.releaseStandard ? "RELEASE PREPARATION · EDITION PENDING" : "SALE MASTER · EDITION PENDING"}</strong>

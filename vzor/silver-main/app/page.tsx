@@ -81,7 +81,7 @@ export default function Home() {
             const artwork = synthArtworks.find((item) => item.collection === collection.id)!
             return <DynamicReveal key={collection.id} delay={Number(collection.number) * 0.07} translateY={2}>
               <Link href={`/collections#${collection.id}`}><SynthMotionCard><ElectricPanel className="synth-collection-card">
-                <div className={`synth-collection-image protected-preview ${artwork.imageFit === "contain" ? "is-contain" : ""} ${artwork.surface === "dark" ? "is-dark-surface" : ""}`}><Image src={artwork.image} alt={`Protected preview for ${collection.name}`} fill sizes="(max-width: 720px) 100vw, 50vw" /></div>
+                <div className={`synth-collection-image protected-preview ${artwork.imageFit === "contain" ? "is-contain" : ""} ${artwork.surface === "dark" ? "is-dark-surface" : ""}`}><Image src={artwork.image} alt={`Protected preview for ${collection.name}`} fill loading="eager" sizes="(max-width: 720px) 100vw, 33vw" /></div>
                 <Text as="span" variant="label-default-s">COLLECTION / {collection.number}</Text>
                 <Heading as="h3" variant="heading-strong-xl"><CollectionName name={collection.name} /></Heading>
                 <Text as="p" variant="body-default-m" onBackground="neutral-medium">{collection.description}</Text>
