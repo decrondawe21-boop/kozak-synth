@@ -7,7 +7,7 @@ const redirectHosts = (process.env.NEXT_PUBLIC_REDIRECT_HOSTS || "art.dk-i.cz")
   .map((host) => host.trim().toLowerCase())
   .filter(Boolean)
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") || "").split(":")[0].toLowerCase()
   if (!redirectHosts.includes(host)) return NextResponse.next()
 

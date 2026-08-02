@@ -2,22 +2,16 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url))
+const workspaceRoot = path.resolve(projectRoot, "../..")
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingRoot: projectRoot,
+  outputFileTracingRoot: workspaceRoot,
   experimental: {
     optimizeCss: false,
   },
-  webpack: (config, { dev }) => {
-    if (dev) {
-      config.watchOptions = {
-        ...config.watchOptions,
-        ignored: ["**/.playwright-cli/**", "**/output/**"],
-      }
-    }
-
-    return config
+  turbopack: {
+    root: workspaceRoot,
   },
   images: {
     unoptimized: true,

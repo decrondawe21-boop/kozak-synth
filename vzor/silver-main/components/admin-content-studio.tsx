@@ -1280,7 +1280,12 @@ export default function AdminContentStudio() {
               id="news-status"
               label="Stav"
               value={draft.status}
-              onSelect={(value: NewsStatus) => updateDraft("status", value)}
+              onSelect={(value) => {
+                const nextStatus = Array.isArray(value) ? value[0] : value
+                if (nextStatus === "draft" || nextStatus === "published") {
+                  updateDraft("status", nextStatus)
+                }
+              }}
               options={[
                 { label: "Koncept", value: "draft" },
                 { label: "Publikováno", value: "published" },
