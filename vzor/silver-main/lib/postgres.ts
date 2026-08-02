@@ -8,6 +8,17 @@ function getPostgresUrl() {
   return (process.env.SUPABASE_DATABASE_URL || process.env.POSTGRES_URL || process.env.DATABASE_URL)?.trim()
 }
 
+function getSslConfig(connectionString: string) {
+  try {
+    const sslMode = new URL(connectionString).searchParams.get("sslmode")?.toLowerCase()
+    if (sslMode === "disable") return false
+  } catch {
+    // Let pg report malformed connection strings with its normal connection error.
+  }
+
+  return { rejectUnauthorized: false }
+}
+
 export function getPostgresPool() {
   if (pool) return pool
 
@@ -19,9 +30,7 @@ export function getPostgresPool() {
   pool = new Pool({
     connectionString,
     max: 5,
-    ssl: {
-      rejectUnauthorized: false,
-    },
+    ssl: getSslConfig(connectionString),
   })
 
   return pool
