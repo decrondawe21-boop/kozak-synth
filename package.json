@@ -2,12 +2,15 @@
   "name": "kozak-synth",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "vzor/silver-main"
+  ],
   "scripts": {
-    "dev": "npm run verify:canonical && npm --prefix vzor/silver-main run dev",
-    "build": "npm run verify:canonical && npm --prefix vzor/silver-main run build",
-    "start": "npm run verify:canonical && npm --prefix vzor/silver-main run start",
-    "lint": "npm --prefix vzor/silver-main run lint",
-    "verify": "npm run verify:canonical && npm --prefix vzor/silver-main run verify",
+    "dev": "npm run verify:canonical && npm --workspace kozak-synth-storefront run dev",
+    "build": "npm run verify:canonical && npm --workspace kozak-synth-storefront run build",
+    "start": "npm run verify:canonical && npm --workspace kozak-synth-storefront run start",
+    "lint": "npm --workspace kozak-synth-storefront run lint",
+    "verify": "npm run verify:canonical && npm --workspace kozak-synth-storefront run verify",
     "verify:canonical": "node scripts/verify-canonical-app.mjs",
     "protect:previews": "node scripts/protect-previews.mjs",
     "sync:storefront-art": "node scripts/sync-protected-previews.mjs",
