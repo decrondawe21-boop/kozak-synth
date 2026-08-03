@@ -8,6 +8,29 @@ const registryPath = path.join(appRoot, "content", "release-registry.json")
 const registry = JSON.parse(await readFile(registryPath, "utf8"))
 
 const expectedCollections = ["the-way-back", "animalia-core", "relics-of-return", "astra-mythica", "temna-balada"]
+const expectedCommonTermsId = "KS-LIC-COMMON-v1.0.0"
+const expectedLicenceTiers = [
+  { typeId: "personal", licenceId: "KS-LIC-PERSONAL-v1.0.0", code: "P", priceEur: 19, editionSize: 100, editionPattern: "P-%03d/100" },
+  { typeId: "commercial", licenceId: "KS-LIC-COMMERCIAL-v1.0.0", code: "C", priceEur: 59, editionSize: 25, editionPattern: "C-%03d/025" },
+  { typeId: "extended_commercial", licenceId: "KS-LIC-EXTENDED-v1.0.0", code: "X", priceEur: 179, editionSize: 5, editionPattern: "X-%03d/005" },
+]
+const expectedLicenceTypeIds = expectedLicenceTiers.map((tier) => tier.typeId)
+const expectedLicenceIds = expectedLicenceTiers.map((tier) => tier.licenceId)
+const expectedOrderFields = [
+  "licence_type_id",
+  "licence_id",
+  "common_terms_id",
+  "edition_id",
+  "certificate_id",
+  "terms_accepted_at",
+  "terms_document_sha256",
+  "product_id",
+  "master_sha256",
+  "licensee_name",
+  "named_end_client",
+  "order_id",
+  "payment_evidence",
+]
 const allowedStatuses = new Set(["concept", "available", "edition-pending"])
 const allowedFingerprintScopes = new Set(["local-source", "supplied-master-record", "verified-master"])
 const slugs = new Set()
@@ -22,6 +45,8 @@ requireCondition(registry.brand === "KOZAK//SYNTH", "brand must be KOZAK//SYNTH"
 requireCondition(registry.operator === "David Kozák International, s.r.o.", "operator is incorrect")
 requireCondition(registry.canonicalApp === "vzor/silver-main", "canonicalApp is incorrect")
 requireCondition(registry.canonicalUrlEnv === "NEXT_PUBLIC_SITE_URL", "canonicalUrlEnv is incorrect")
+requireCondition(registry.licenceSource === "content/licences/17_LICENSE_IDS_SCOPE_AND_PROHIBITED_USES.md", "licenceSource is incorrect")
+requireCondition(JSON.stringify(registry.requiredOrderFields) === JSON.stringify(expectedOrderFields), "required order fields are incomplete or incorrectly ordered")
 requireCondition(registry.releaseAudit?.releaseId === "KOZAK_SYNTH_RELEASE_2026_08_02", "release audit ID is incorrect")
 requireCondition(registry.releaseAudit?.masterCount === 30, "release audit must cover 30 masters")
 requireCondition(registry.releaseAudit?.previewCount === 30, "release audit must cover 30 previews")
@@ -29,6 +54,12 @@ requireCondition(registry.releaseAudit?.masterSha256Verified === true, "release 
 requireCondition(registry.releaseAudit?.publicMasters === false, "release audit must prohibit public masters")
 requireCondition(Array.isArray(registry.collections), "collections must be an array")
 requireCondition(registry.collections?.length === 5, "registry must contain exactly five collections")
+
+try {
+  await access(path.join(appRoot, ...registry.licenceSource.split("/")))
+} catch {
+  failures.push(`licence source is missing: ${registry.licenceSource}`)
+}
 
 for (const [collectionIndex, collection] of (registry.collections ?? []).entries()) {
   const location = `collections[${collectionIndex}]`
@@ -40,8 +71,21 @@ for (const [collectionIndex, collection] of (registry.collections ?? []).entries
   requireCondition(collection.releaseState === "sale-master-verified", `${location} does not have a verified sale-master state`)
   requireCondition(collection.commerce?.price === 19, `${location} entry price must be EUR 19`)
   requireCondition(collection.commerce?.editionSize === 130, `${location} total tier capacity must be 130`)
+  requireCondition(JSON.stringify(collection.commerce?.licenceTypeIds) === JSON.stringify(expectedLicenceTypeIds), `${location} licence type IDs are incorrect`)
+  requireCondition(JSON.stringify(collection.commerce?.licenceIds) === JSON.stringify(expectedLicenceIds), `${location} immutable licence IDs are incorrect`)
+  requireCondition(collection.commerce?.commonTermsId === expectedCommonTermsId, `${location} common terms ID is incorrect`)
   requireCondition(collection.commerce?.licenceTiers?.length === 3, `${location} must define three licence tiers`)
   requireCondition(collection.commerce?.licenceTiers?.reduce((sum, tier) => sum + tier.editionSize, 0) === 130, `${location} licence-tier capacities must total 130`)
+  for (const [tierIndex, expectedTier] of expectedLicenceTiers.entries()) {
+    const tier = collection.commerce?.licenceTiers?.[tierIndex]
+    requireCondition(tier?.typeId === expectedTier.typeId, `${location}.licenceTiers[${tierIndex}] has an incorrect type ID`)
+    requireCondition(tier?.licenceId === expectedTier.licenceId, `${location}.licenceTiers[${tierIndex}] has an incorrect licence ID`)
+    requireCondition(tier?.commonTermsId === expectedCommonTermsId, `${location}.licenceTiers[${tierIndex}] has an incorrect common terms ID`)
+    requireCondition(tier?.code === expectedTier.code, `${location}.licenceTiers[${tierIndex}] has an incorrect edition code`)
+    requireCondition(tier?.priceEur === expectedTier.priceEur, `${location}.licenceTiers[${tierIndex}] has an incorrect price`)
+    requireCondition(tier?.editionSize === expectedTier.editionSize, `${location}.licenceTiers[${tierIndex}] has an incorrect capacity`)
+    requireCondition(tier?.editionPattern === expectedTier.editionPattern, `${location}.licenceTiers[${tierIndex}] has an incorrect edition pattern`)
+  }
   requireCondition(Array.isArray(collection.commerce?.requiredDecisions), `${location} requiredDecisions must be an array`)
 
   if (collection.commerce?.saleEnabled) {

@@ -5,6 +5,22 @@
   "operator": "David Kozák International, s.r.o.",
   "canonicalApp": "vzor/silver-main",
   "canonicalUrlEnv": "NEXT_PUBLIC_SITE_URL",
+  "licenceSource": "content/licences/17_LICENSE_IDS_SCOPE_AND_PROHIBITED_USES.md",
+  "requiredOrderFields": [
+    "licence_type_id",
+    "licence_id",
+    "common_terms_id",
+    "edition_id",
+    "certificate_id",
+    "terms_accepted_at",
+    "terms_document_sha256",
+    "product_id",
+    "master_sha256",
+    "licensee_name",
+    "named_end_client",
+    "order_id",
+    "payment_evidence"
+  ],
   "collections": [
     {
       "id": "the-way-back",
@@ -19,28 +35,40 @@
         "currency": "EUR",
         "price": 19,
         "editionSize": 130,
-        "licenceIds": [
+        "licenceTypeIds": [
           "personal",
           "commercial",
-          "extended"
+          "extended_commercial"
         ],
+        "licenceIds": [
+          "KS-LIC-PERSONAL-v1.0.0",
+          "KS-LIC-COMMERCIAL-v1.0.0",
+          "KS-LIC-EXTENDED-v1.0.0"
+        ],
+        "commonTermsId": "KS-LIC-COMMON-v1.0.0",
         "licenceTiers": [
           {
-            "id": "personal",
+            "typeId": "personal",
+            "licenceId": "KS-LIC-PERSONAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "P",
             "priceEur": 19,
             "editionSize": 100,
             "editionPattern": "P-%03d/100"
           },
           {
-            "id": "commercial",
+            "typeId": "commercial",
+            "licenceId": "KS-LIC-COMMERCIAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "C",
             "priceEur": 59,
             "editionSize": 25,
             "editionPattern": "C-%03d/025"
           },
           {
-            "id": "extended",
+            "typeId": "extended_commercial",
+            "licenceId": "KS-LIC-EXTENDED-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "X",
             "priceEur": 179,
             "editionSize": 5,
@@ -50,7 +78,7 @@
         "bundlePricesEur": {
           "personal": 89,
           "commercial": 299,
-          "extended": 899
+          "extended_commercial": 899
         },
         "certificateTemplate": "content/certificates/DIGITAL_EDITION_TEMPLATE.md",
         "requiredDecisions": [
@@ -180,28 +208,40 @@
         "currency": "EUR",
         "price": 19,
         "editionSize": 130,
-        "licenceIds": [
+        "licenceTypeIds": [
           "personal",
           "commercial",
-          "extended"
+          "extended_commercial"
         ],
+        "licenceIds": [
+          "KS-LIC-PERSONAL-v1.0.0",
+          "KS-LIC-COMMERCIAL-v1.0.0",
+          "KS-LIC-EXTENDED-v1.0.0"
+        ],
+        "commonTermsId": "KS-LIC-COMMON-v1.0.0",
         "licenceTiers": [
           {
-            "id": "personal",
+            "typeId": "personal",
+            "licenceId": "KS-LIC-PERSONAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "P",
             "priceEur": 19,
             "editionSize": 100,
             "editionPattern": "P-%03d/100"
           },
           {
-            "id": "commercial",
+            "typeId": "commercial",
+            "licenceId": "KS-LIC-COMMERCIAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "C",
             "priceEur": 59,
             "editionSize": 25,
             "editionPattern": "C-%03d/025"
           },
           {
-            "id": "extended",
+            "typeId": "extended_commercial",
+            "licenceId": "KS-LIC-EXTENDED-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "X",
             "priceEur": 179,
             "editionSize": 5,
@@ -211,7 +251,7 @@
         "bundlePricesEur": {
           "personal": 89,
           "commercial": 299,
-          "extended": 899
+          "extended_commercial": 899
         },
         "certificateTemplate": "content/certificates/DIGITAL_EDITION_TEMPLATE.md",
         "requiredDecisions": [
@@ -341,28 +381,40 @@
         "currency": "EUR",
         "price": 19,
         "editionSize": 130,
-        "licenceIds": [
+        "licenceTypeIds": [
           "personal",
           "commercial",
-          "extended"
+          "extended_commercial"
         ],
+        "licenceIds": [
+          "KS-LIC-PERSONAL-v1.0.0",
+          "KS-LIC-COMMERCIAL-v1.0.0",
+          "KS-LIC-EXTENDED-v1.0.0"
+        ],
+        "commonTermsId": "KS-LIC-COMMON-v1.0.0",
         "licenceTiers": [
           {
-            "id": "personal",
+            "typeId": "personal",
+            "licenceId": "KS-LIC-PERSONAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "P",
             "priceEur": 19,
             "editionSize": 100,
             "editionPattern": "P-%03d/100"
           },
           {
-            "id": "commercial",
+            "typeId": "commercial",
+            "licenceId": "KS-LIC-COMMERCIAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "C",
             "priceEur": 59,
             "editionSize": 25,
             "editionPattern": "C-%03d/025"
           },
           {
-            "id": "extended",
+            "typeId": "extended_commercial",
+            "licenceId": "KS-LIC-EXTENDED-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "X",
             "priceEur": 179,
             "editionSize": 5,
@@ -372,7 +424,7 @@
         "bundlePricesEur": {
           "personal": 89,
           "commercial": 299,
-          "extended": 899
+          "extended_commercial": 899
         },
         "certificateTemplate": "content/certificates/DIGITAL_EDITION_TEMPLATE.md",
         "requiredDecisions": [
@@ -502,28 +554,40 @@
         "currency": "EUR",
         "price": 19,
         "editionSize": 130,
-        "licenceIds": [
+        "licenceTypeIds": [
           "personal",
           "commercial",
-          "extended"
+          "extended_commercial"
         ],
+        "licenceIds": [
+          "KS-LIC-PERSONAL-v1.0.0",
+          "KS-LIC-COMMERCIAL-v1.0.0",
+          "KS-LIC-EXTENDED-v1.0.0"
+        ],
+        "commonTermsId": "KS-LIC-COMMON-v1.0.0",
         "licenceTiers": [
           {
-            "id": "personal",
+            "typeId": "personal",
+            "licenceId": "KS-LIC-PERSONAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "P",
             "priceEur": 19,
             "editionSize": 100,
             "editionPattern": "P-%03d/100"
           },
           {
-            "id": "commercial",
+            "typeId": "commercial",
+            "licenceId": "KS-LIC-COMMERCIAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "C",
             "priceEur": 59,
             "editionSize": 25,
             "editionPattern": "C-%03d/025"
           },
           {
-            "id": "extended",
+            "typeId": "extended_commercial",
+            "licenceId": "KS-LIC-EXTENDED-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "X",
             "priceEur": 179,
             "editionSize": 5,
@@ -533,7 +597,7 @@
         "bundlePricesEur": {
           "personal": 89,
           "commercial": 299,
-          "extended": 899
+          "extended_commercial": 899
         },
         "certificateTemplate": "content/certificates/DIGITAL_EDITION_TEMPLATE.md",
         "requiredDecisions": [
@@ -663,28 +727,40 @@
         "currency": "EUR",
         "price": 19,
         "editionSize": 130,
-        "licenceIds": [
+        "licenceTypeIds": [
           "personal",
           "commercial",
-          "extended"
+          "extended_commercial"
         ],
+        "licenceIds": [
+          "KS-LIC-PERSONAL-v1.0.0",
+          "KS-LIC-COMMERCIAL-v1.0.0",
+          "KS-LIC-EXTENDED-v1.0.0"
+        ],
+        "commonTermsId": "KS-LIC-COMMON-v1.0.0",
         "licenceTiers": [
           {
-            "id": "personal",
+            "typeId": "personal",
+            "licenceId": "KS-LIC-PERSONAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "P",
             "priceEur": 19,
             "editionSize": 100,
             "editionPattern": "P-%03d/100"
           },
           {
-            "id": "commercial",
+            "typeId": "commercial",
+            "licenceId": "KS-LIC-COMMERCIAL-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "C",
             "priceEur": 59,
             "editionSize": 25,
             "editionPattern": "C-%03d/025"
           },
           {
-            "id": "extended",
+            "typeId": "extended_commercial",
+            "licenceId": "KS-LIC-EXTENDED-v1.0.0",
+            "commonTermsId": "KS-LIC-COMMON-v1.0.0",
             "code": "X",
             "priceEur": 179,
             "editionSize": 5,
@@ -694,7 +770,7 @@
         "bundlePricesEur": {
           "personal": 89,
           "commercial": 299,
-          "extended": 899
+          "extended_commercial": 899
         },
         "certificateTemplate": "content/certificates/DIGITAL_EDITION_TEMPLATE.md",
         "requiredDecisions": [
