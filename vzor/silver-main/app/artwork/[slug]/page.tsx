@@ -5,8 +5,9 @@ import { Column, Grid, Heading, Row, Text } from "@once-ui-system/core"
 import { notFound } from "next/navigation"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
+import StructuredData from "@/components/structured-data"
 import { canAcquireArtwork, getSynthArtwork, getSynthCollection, synthArtworks } from "@/lib/synth-artworks"
-import { createSeoMetadata } from "@/lib/site"
+import { createArtworkJsonLd, createSeoMetadata } from "@/lib/site"
 
 type ArtworkPageProps = { params: Promise<{ slug: string }> }
 
@@ -25,6 +26,8 @@ export async function generateMetadata({ params }: ArtworkPageProps): Promise<Me
     description: artwork.story,
     path: `/artwork/${artwork.slug}`,
     keywords: [collection.name.split("//").join(" "), artwork.title],
+    imagePath: artwork.image,
+    imageAlt: `${artwork.title} — protected preview from ${collection.name}`,
   })
 }
 
@@ -35,9 +38,17 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
   const collection = getSynthCollection(artwork.collection)
   const canAcquire = canAcquireArtwork(artwork)
   const hasVerifiedMaster = artwork.fingerprintScope === "verified-master"
+  const artworkJsonLd = createArtworkJsonLd({
+    collectionName: collection.name,
+    imagePath: artwork.image,
+    slug: artwork.slug,
+    story: artwork.story,
+    title: artwork.title,
+  })
 
   return (
     <SiteFrame>
+      <StructuredData id="artwork-json-ld" data={artworkJsonLd} />
       <Grid className="synth-detail-grid" gap="24" fillWidth>
         <ElectricPanel className="synth-detail-visual">
           <div className={`synth-detail-image protected-preview ${artwork.imageFit === "contain" ? "is-contain" : ""} ${artwork.surface === "dark" ? "is-dark-surface" : ""}`}>

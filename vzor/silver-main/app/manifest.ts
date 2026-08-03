@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { siteDescription, siteName } from "@/lib/site"
+import { siteDescription, siteName, socialImage } from "@/lib/site"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -35,8 +35,8 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     screenshots: [
       {
-        src: "/opengraph-image",
-        sizes: "1200x630",
+        src: socialImage.path,
+        sizes: `${socialImage.width}x${socialImage.height}`,
         type: "image/png",
         form_factor: "wide",
       },

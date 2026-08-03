@@ -5,8 +5,9 @@ import { notFound } from "next/navigation"
 import { Heading, Text } from "@once-ui-system/core"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
+import StructuredData from "@/components/structured-data"
 import { formatEur, synthCommonTermsId, synthFaq, synthLicences, synthProcess, synthProhibitedUses } from "@/lib/synth-content"
-import { createSeoMetadata, siteConfig } from "@/lib/site"
+import { createBreadcrumbJsonLd, createSeoMetadata, siteConfig } from "@/lib/site"
 
 type PageRecord = { title: string; kicker: string; intro: string; content: ReactNode }
 
@@ -93,6 +94,10 @@ export default async function InfoPage({ params }: { params: Promise<{ info: str
   const { info } = await params
   const page = pages[info]
   if (!page) notFound()
+  const breadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: "KOZAK//SYNTH", path: "/" },
+    { name: page.title, path: `/${info}` },
+  ])
 
-  return <SiteFrame><header className="synth-page-hero synth-info-hero"><Text as="p" variant="label-default-s" onBackground="brand-medium">{page.kicker}</Text><Heading as="h1" variant="display-strong-xl">{page.title}</Heading><Text as="p" variant="body-default-l" onBackground="neutral-medium">{page.intro}</Text></header><ElectricPanel className="synth-info-panel"><article>{page.content}</article><Link className="secondary-action" href="/">RETURN HOME</Link></ElectricPanel></SiteFrame>
+  return <SiteFrame><StructuredData id={`${info}-breadcrumbs-json-ld`} data={breadcrumbJsonLd} /><header className="synth-page-hero synth-info-hero"><Text as="p" variant="label-default-s" onBackground="brand-medium">{page.kicker}</Text><Heading as="h1" variant="display-strong-xl">{page.title}</Heading><Text as="p" variant="body-default-l" onBackground="neutral-medium">{page.intro}</Text></header><ElectricPanel className="synth-info-panel"><article>{page.content}</article><Link className="secondary-action" href="/">RETURN HOME</Link></ElectricPanel></SiteFrame>
 }

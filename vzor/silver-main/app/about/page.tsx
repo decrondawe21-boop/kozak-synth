@@ -1,10 +1,25 @@
 import { Heading, Text } from "@once-ui-system/core"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
+import StructuredData from "@/components/structured-data"
+import { createBreadcrumbJsonLd, createSeoMetadata } from "@/lib/site"
+
+export const metadata = createSeoMetadata({
+  title: "About the practice",
+  description: "How David Kozák directs, selects and finishes AI-assisted digital art for KOZAK//SYNTH.",
+  path: "/about",
+  keywords: ["David Kozák artist", "AI-assisted digital art process", "human-finished digital art"],
+})
+
+const breadcrumbJsonLd = createBreadcrumbJsonLd([
+  { name: "KOZAK//SYNTH", path: "/" },
+  { name: "About the practice", path: "/about" },
+])
 
 export default function AboutPage() {
   return (
     <SiteFrame>
+      <StructuredData id="about-breadcrumbs-json-ld" data={breadcrumbJsonLd} />
       <section className="synth-page-hero">
         <Text as="p" variant="label-default-s" onBackground="brand-medium">THE PRACTICE</Text>
         <Heading as="h1" variant="display-strong-xl">NOT GENERATED. <em>DIRECTED, SHAPED, FINISHED.</em></Heading>

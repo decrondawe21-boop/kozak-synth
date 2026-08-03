@@ -6,11 +6,21 @@ import CollectionName from "@/components/collection-name"
 import ElectricPanel from "@/components/electric-panel"
 import HeroImageFlip from "@/components/hero-image-flip"
 import SiteFrame from "@/components/site-frame"
+import StructuredData from "@/components/structured-data"
 import SynthArtCard from "@/components/synth-art-card"
 import SynthMatrixReveal from "@/components/synth-matrix-reveal"
 import { SynthMotionCard } from "@/components/synth-motion"
 import { formatEur, synthFaq, synthLicences, synthProcess } from "@/lib/synth-content"
 import { synthArtworks, synthCollections } from "@/lib/synth-artworks"
+import { createSeoMetadata, createWebsiteJsonLd, siteDescription } from "@/lib/site"
+
+export const metadata = createSeoMetadata({
+  description: siteDescription,
+  path: "/",
+  keywords: ["curated AI art", "human-finished digital art", "digital art Prague"],
+})
+
+const websiteJsonLd = createWebsiteJsonLd()
 
 export default function Home() {
   const featured = ["exit-light", "pulse", "heart-repair", "awakening", "bludicka-false-light", "rusalka-bride-of-depths"]
@@ -18,6 +28,7 @@ export default function Home() {
 
   return (
     <SiteFrame>
+      <StructuredData id="website-json-ld" data={websiteJsonLd} />
       <section className="synth-hero">
         <DynamicReveal className="synth-hero-reveal" speed="medium" translateY={2}>
           <Column className="synth-hero-copy" gap="24">

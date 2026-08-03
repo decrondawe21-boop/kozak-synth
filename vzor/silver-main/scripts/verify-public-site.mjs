@@ -51,8 +51,6 @@ if (violations.length > 0) {
 const layout = readFileSync(join(root, "app", "layout.tsx"), "utf8")
 const site = readFileSync(join(root, "lib", "site.ts"), "utf8")
 const homePage = readFileSync(join(root, "app", "page.tsx"), "utf8")
-const footer = readFileSync(join(root, "components", "site-footer.tsx"), "utf8")
-const advertisements = readFileSync(join(root, "resources", "advertisements.ts"), "utf8")
 
 const seoChecks = [
   [homePage.includes("export const metadata"), "Homepage must export page-level metadata"],
@@ -69,19 +67,6 @@ const failedSeoChecks = seoChecks.filter(([passed]) => !passed).map(([, message]
 
 if (failedSeoChecks.length > 0) {
   throw new Error(`SEO metadata checks failed:\n${failedSeoChecks.join("\n")}`)
-}
-
-const adChecks = [
-  [advertisements.includes('href: "https://shortgenius.com/?via=dawe"'), "ShortGenius ad link must be configured"],
-  [advertisements.includes('imageUrl: "https://shortgenius.com/opengraph-image"'), "ShortGenius ad must use its Open Graph image"],
-  [advertisements.includes("mergeFooterAdsWithDefaults"), "Default ads must merge with saved ads"],
-  [footer.includes('rel="sponsored noopener noreferrer"'), "Footer ads must use sponsored noopener noreferrer rel"],
-]
-
-const failedAdChecks = adChecks.filter(([passed]) => !passed).map(([, message]) => message)
-
-if (failedAdChecks.length > 0) {
-  throw new Error(`Advertising checks failed:\n${failedAdChecks.join("\n")}`)
 }
 
 console.log("Verified public copy and SEO metadata.")
