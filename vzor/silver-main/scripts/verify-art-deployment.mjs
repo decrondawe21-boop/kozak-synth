@@ -21,7 +21,8 @@ const publicRelative = publicFiles.map((file) => path.relative(publicRoot, file)
 const forbidden = publicRelative.filter((file) => (
   /(^|\/)SALE_MASTERS(\/|$)/i.test(file) ||
   /_SALE_MASTER_/i.test(file) ||
-  (/^(artworks|collections)\//.test(file) && file.toLowerCase().endsWith(".png"))
+  (/^(artworks|collections)\//.test(file) && file.toLowerCase().endsWith(".png")) ||
+  /^artworks\//i.test(file)
 ))
 
 if (forbidden.length) {
@@ -32,6 +33,16 @@ const required = [...new Set(registry.collections.flatMap((collection) => [
   ...(collection.recordUrl ? [collection.recordUrl.replace(/^\//, "")] : []),
   ...collection.artworks.map((artwork) => artwork.preview.replace(/^\//, "")),
 ]))]
+
+const invalidPreviewPaths = registry.collections.flatMap((collection) => (
+  collection.artworks
+    .map((artwork) => artwork.preview.replace(/^\//, ""))
+    .filter((file) => !/^collections\/[^/]+\/WEB_PREVIEWS\/[^/]+\.jpg$/i.test(file))
+))
+
+if (invalidPreviewPaths.length) {
+  throw new Error(`Registry contains a non-release preview path:\n${invalidPreviewPaths.join("\n")}`)
+}
 
 const missing = []
 for (const file of required) {

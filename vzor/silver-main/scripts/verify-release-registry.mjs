@@ -9,7 +9,7 @@ const registry = JSON.parse(await readFile(registryPath, "utf8"))
 
 const expectedCollections = ["the-way-back", "animalia-core", "relics-of-return", "astra-mythica", "temna-balada"]
 const allowedStatuses = new Set(["concept", "available", "edition-pending"])
-const allowedFingerprintScopes = new Set(["local-source", "supplied-master-record"])
+const allowedFingerprintScopes = new Set(["local-source", "supplied-master-record", "verified-master"])
 const slugs = new Set()
 const failures = []
 
@@ -22,6 +22,11 @@ requireCondition(registry.brand === "KOZAK//SYNTH", "brand must be KOZAK//SYNTH"
 requireCondition(registry.operator === "David Kozák International, s.r.o.", "operator is incorrect")
 requireCondition(registry.canonicalApp === "vzor/silver-main", "canonicalApp is incorrect")
 requireCondition(registry.canonicalUrlEnv === "NEXT_PUBLIC_SITE_URL", "canonicalUrlEnv is incorrect")
+requireCondition(registry.releaseAudit?.releaseId === "KOZAK_SYNTH_RELEASE_2026_08_02", "release audit ID is incorrect")
+requireCondition(registry.releaseAudit?.masterCount === 30, "release audit must cover 30 masters")
+requireCondition(registry.releaseAudit?.previewCount === 30, "release audit must cover 30 previews")
+requireCondition(registry.releaseAudit?.masterSha256Verified === true, "release master hashes are not marked verified")
+requireCondition(registry.releaseAudit?.publicMasters === false, "release audit must prohibit public masters")
 requireCondition(Array.isArray(registry.collections), "collections must be an array")
 requireCondition(registry.collections?.length === 5, "registry must contain exactly five collections")
 
@@ -32,6 +37,11 @@ for (const [collectionIndex, collection] of (registry.collections ?? []).entries
   requireCondition(Array.isArray(collection.artworks) && collection.artworks.length === 6, `${location} must contain six artworks`)
   requireCondition(collection.commerce?.currency === "EUR", `${location} commerce currency must be EUR`)
   requireCondition(typeof collection.commerce?.saleEnabled === "boolean", `${location} saleEnabled must be boolean`)
+  requireCondition(collection.releaseState === "sale-master-verified", `${location} does not have a verified sale-master state`)
+  requireCondition(collection.commerce?.price === 19, `${location} entry price must be EUR 19`)
+  requireCondition(collection.commerce?.editionSize === 130, `${location} total tier capacity must be 130`)
+  requireCondition(collection.commerce?.licenceTiers?.length === 3, `${location} must define three licence tiers`)
+  requireCondition(collection.commerce?.licenceTiers?.reduce((sum, tier) => sum + tier.editionSize, 0) === 130, `${location} licence-tier capacities must total 130`)
   requireCondition(Array.isArray(collection.commerce?.requiredDecisions), `${location} requiredDecisions must be an array`)
 
   if (collection.commerce?.saleEnabled) {
@@ -48,10 +58,12 @@ for (const [collectionIndex, collection] of (registry.collections ?? []).entries
     failures.push(`${location} certificate template is missing: ${collection.commerce.certificateTemplate}`)
   }
 
+  let collectionRecord
   if (collection.recordUrl) {
     const recordPath = path.join(publicRoot, ...collection.recordUrl.replace(/^\//, "").split("/"))
     try {
       await access(recordPath)
+      collectionRecord = JSON.parse(await readFile(recordPath, "utf8"))
     } catch {
       failures.push(`${location} public collection record is missing: ${collection.recordUrl}`)
     }
@@ -69,12 +81,26 @@ for (const [collectionIndex, collection] of (registry.collections ?? []).entries
     requireCondition(!/SALE_MASTERS|_SALE_MASTER_/i.test(artwork.preview), `${artworkLocation} exposes a sale-master path`)
     requireCondition(artwork.status !== "available" || collection.commerce.saleEnabled, `${artworkLocation} is available while sales are disabled`)
     requireCondition(artwork.fingerprintScope !== "supplied-master-record" || Boolean(artwork.verificationNote), `${artworkLocation} must explain supplied-record verification scope`)
+    requireCondition(artwork.fingerprintScope === "verified-master", `${artworkLocation} is not tied to an independently verified master`)
+    requireCondition(artwork.status === "edition-pending", `${artworkLocation} must remain edition-pending while checkout is gated`)
 
     const previewPath = path.join(publicRoot, ...artwork.preview.replace(/^\//, "").split("/"))
     try {
       await access(previewPath)
     } catch {
       failures.push(`${artworkLocation} preview is missing: ${artwork.preview}`)
+    }
+
+    const recordArtwork = collectionRecord?.artworks?.[artworkIndex]
+    if (recordArtwork) {
+      const expectedDimensions = `${recordArtwork.dimensions?.[0]} × ${recordArtwork.dimensions?.[1]} px`
+      const recordDirectory = path.posix.dirname(collection.recordUrl)
+      const expectedPreview = path.posix.join(recordDirectory, recordArtwork.preview)
+      requireCondition(recordArtwork.sha256 === artwork.fingerprint, `${artworkLocation} fingerprint differs from public collection record`)
+      requireCondition(expectedDimensions === artwork.dimensions, `${artworkLocation} dimensions differ from public collection record`)
+      requireCondition(expectedPreview === artwork.preview, `${artworkLocation} preview differs from public collection record`)
+    } else {
+      failures.push(`${artworkLocation} is missing from its public collection record`)
     }
   }
 }

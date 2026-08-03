@@ -23,8 +23,11 @@ const decisionLabels: Record<string, string> = {
   price: "Approved EUR pricing",
   "edition-size": "Edition size and numbering",
   "licence-scope": "Approved licence scope",
-  "legal-approval": "Legal and tax approval",
+  "registered-office": "Confirmed registered office",
+  "tax-approval": "VAT and EU digital-supply tax approval",
+  "legal-approval": "Legal approval of licences and store policies",
   "payment-provider": "Production payment provider",
+  "private-delivery": "Private signed delivery and edition ledger",
 }
 
 export default async function CheckoutPage({ searchParams }: CheckoutPageProps) {
@@ -33,11 +36,11 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
   const artwork = requestedSlug ? getSynthArtwork(requestedSlug) : undefined
   const collection = artwork ? getSynthCollection(artwork.collection) : undefined
   const blockers = collection?.commerce.requiredDecisions ?? [
-    "final-master-export",
-    "edition-size",
-    "licence-scope",
+    "registered-office",
+    "tax-approval",
     "legal-approval",
     "payment-provider",
+    "private-delivery",
   ]
 
   return (
@@ -46,7 +49,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
         <Text as="p" variant="label-default-s" onBackground="brand-medium">CHECKOUT · RELEASE GATE</Text>
         <Heading as="h1" variant="display-strong-xl">ACQUISITION PAUSED. <em>RELEASE FIRST.</em></Heading>
         <Text as="p" variant="body-default-l" onBackground="neutral-medium">
-          KOZAK//SYNTH will accept USDC on Base only after the selected work, licence, payment verification and private delivery path have all passed production review.
+          KOZAK//SYNTH will open payment only after the selected work, licence, provider verification and private delivery path have all passed production review.
         </Text>
 
         <ElectricPanel className="synth-copy-panel">

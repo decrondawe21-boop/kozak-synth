@@ -39,7 +39,7 @@ export default function Home() {
             <ElectricPanel className="synth-hero-panel">
               <div className="synth-hero-image protected-preview">
                 <HeroImageFlip
-                  imageUrl="/artworks/the-way-back/exit-light.webp"
+                  imageUrl="/collections/the-way-back/WEB_PREVIEWS/01_EXIT_LIGHT_WEB_PREVIEW_1600.jpg"
                   imageAlt="Protected preview of Exit Light"
                   quote="Art can fund second chances."
                   text="KOZAK//SYNTH is a commercial practice whose revenue helps sustain the daily work of REST||ART INTEGRACE."

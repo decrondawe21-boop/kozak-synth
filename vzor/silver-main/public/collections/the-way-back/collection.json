@@ -1,0 +1,79 @@
+{
+  "brand": "KOZAK//SYNTH",
+  "collection": "THE//WAY//BACK",
+  "display_name": "The Way Back",
+  "tagline": "Reintegration is not a return to who you were. It is a way forward.",
+  "status": "sale_master",
+  "aspect_ratio": "variable portrait",
+  "resolution_claim": "minimum 6000 px long edge",
+  "master_profile": {
+    "format": "PNG",
+    "color_space": "sRGB",
+    "icc_profile": "embedded sRGB IEC61966-2.1",
+    "bit_depth": 8,
+    "dpi": 300,
+    "upscale": "UpscalerJS ESRGAN Medium, 4x, 256 px patches, 16 px context padding; item 04 normalized to 4800 x 6000 after 4x upscale"
+  },
+  "artworks": [
+    {
+      "number": 1,
+      "slug": "exit-light",
+      "title": "EXIT LIGHT",
+      "theme": "Leaving confinement without pretending the next step is easy.",
+      "dimensions": [4012, 6272],
+      "preview": "WEB_PREVIEWS/01_EXIT_LIGHT_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/01_EXIT_LIGHT_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "e69b162d7bc10aa57307830bd7ff29be1e3e443982606af20b5dc0cf2eb0decb"
+    },
+    {
+      "number": 2,
+      "slug": "open-gate",
+      "title": "OPEN GATE",
+      "theme": "Opportunity becomes a path only when it is crossed.",
+      "dimensions": [4016, 6268],
+      "preview": "WEB_PREVIEWS/02_OPEN_GATE_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/02_OPEN_GATE_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "0f316fc2984a415e164c2949cb58544b6b65c73baba17f876c3b3122bae73f62"
+    },
+    {
+      "number": 3,
+      "slug": "first-morning",
+      "title": "FIRST MORNING",
+      "theme": "Ordinary life returning after disruption.",
+      "dimensions": [4012, 6272],
+      "preview": "WEB_PREVIEWS/03_FIRST_MORNING_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/03_FIRST_MORNING_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "f7e47520f7826424ea0672e057974f7487bb4a70681a9068366306d9523a3025"
+    },
+    {
+      "number": 4,
+      "slug": "between-names",
+      "title": "BETWEEN NAMES",
+      "theme": "Identity suspended between the past and the person being rebuilt.",
+      "dimensions": [4800, 6000],
+      "preview": "WEB_PREVIEWS/04_BETWEEN_NAMES_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/04_BETWEEN_NAMES_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "0fb1ef4589e94e243a98976fa9d9705d02af922f3ed41053d54fef5894587c7c"
+    },
+    {
+      "number": 5,
+      "slug": "root-through-concrete",
+      "title": "ROOT THROUGH CONCRETE",
+      "theme": "Resilience breaking ground that was never meant to open.",
+      "dimensions": [3892, 6468],
+      "preview": "WEB_PREVIEWS/05_ROOT_THROUGH_CONCRETE_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/05_ROOT_THROUGH_CONCRETE_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "fd9373c7aadc998eb8ce50eaf78867a8c85f4e985371d5b487a57235f89d7ed0"
+    },
+    {
+      "number": 6,
+      "slug": "homeward",
+      "title": "HOMEWARD",
+      "theme": "Reintegration measured by belonging rather than distance.",
+      "dimensions": [3968, 6344],
+      "preview": "WEB_PREVIEWS/06_HOMEWARD_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/06_HOMEWARD_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "c8cf8040e25dd1ec953ffc033fceb787e416f6cbf6c410d2c525caf9f39f1a9e"
+    }
+  ]
+}

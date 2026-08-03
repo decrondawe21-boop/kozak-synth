@@ -2,22 +2,84 @@
   "brand": "KOZAK//SYNTH",
   "collection": "RELICS//OF//RETURN",
   "tagline": "What was broken remembers how to shine.",
-  "status": "release_preparation",
-  "planned_master_profile": {
+  "status": "sale_master",
+  "aspect_ratio": "4:5 portrait",
+  "resolution_claim": "6000 x 7500 px",
+  "master_profile": {
     "format": "PNG",
     "color_space": "sRGB",
+    "icc_profile": "embedded sRGB IEC61966-2.1",
     "bit_depth": 8,
     "dpi": 300,
-    "dimensions": [6000, 7500],
-    "orientation": "vertical",
-    "aspect_ratio": "4:5"
+    "print_size_inches": [20, 25],
+    "upscale": "UpscalerJS ESRGAN Medium, 4x, 256 px patches, 16 px context padding"
   },
   "artworks": [
-    { "number": 1, "slug": "heart-repair", "title": "HEART — REPAIR", "theme": "Damage remembered, function restored", "source_dimensions": [1122, 1402], "source_sha256": "6f7e9e27ae9e4d60f790109e88040521b24214632c045eac3e8c8e3d60fe87f6", "preview": "/artworks/relics-of-return/heart-repair.webp" },
-    { "number": 2, "slug": "compass-direction", "title": "COMPASS — DIRECTION", "theme": "A bearing found again", "source_dimensions": [1122, 1402], "source_sha256": "a0015630e667b49415c8e8ad51b804a08de3e3daeb7689f65960267238766fe3", "preview": "/artworks/relics-of-return/compass-direction.webp" },
-    { "number": 3, "slug": "key-access", "title": "KEY — ACCESS", "theme": "A path that was once closed", "source_dimensions": [1004, 1567], "source_sha256": "ee2e363568d1afd23a2d49dd6207c9619366c77ce0f4ecf303e4b6c3d5124a37", "preview": "/artworks/relics-of-return/key-access.webp" },
-    { "number": 4, "slug": "lantern-hope", "title": "LANTERN — HOPE", "theme": "A living light protected within", "source_dimensions": [1122, 1402], "source_sha256": "012e49ec0bd65df543cf10e2c8fd6b5a4fdb8ad4b764cd2d3bcb61f5f387f661", "preview": "/artworks/relics-of-return/lantern-hope.webp" },
-    { "number": 5, "slug": "clock-time", "title": "CLOCK — TIME", "theme": "Time that is no longer lost", "source_dimensions": [1024, 1535], "source_sha256": "11abd7b4609a16e8b9e1ed602d744785cb41f52c7a2a5f0d3436c361f995b770", "preview": "/artworks/relics-of-return/clock-time.webp" },
-    { "number": 6, "slug": "seed-beginning", "title": "SEED — BEGINNING", "theme": "New life opening from a rebuilt shell", "source_dimensions": [1122, 1402], "source_sha256": "89a634edafbf7de1442bd35a9842347334c2d1ee15e995b1aec00220b5e0b4c2", "preview": "/artworks/relics-of-return/seed-beginning.webp" }
+    {
+      "number": 1,
+      "slug": "repair",
+      "title": "REPAIR",
+      "relic": "Mechanical heart",
+      "theme": "Damage rebuilt into a stronger identity",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/01_REPAIR_HEART_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/01_REPAIR_HEART_SALE_MASTER_6000x7500.png",
+      "sha256": "9c73ff69d3a3609cbb2c9e39afd8081b4ccbe8e97e92d7a82305bc25151640f3"
+    },
+    {
+      "number": 2,
+      "slug": "direction",
+      "title": "DIRECTION",
+      "relic": "Compass",
+      "theme": "Finding a course after disorientation",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/02_DIRECTION_COMPASS_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/02_DIRECTION_COMPASS_SALE_MASTER_6000x7500.png",
+      "sha256": "9b38d7fc0a1f2e56641e7fe2afcee4fd8f7ca952595a326c3edf067bc1d1b770"
+    },
+    {
+      "number": 3,
+      "slug": "access",
+      "title": "ACCESS",
+      "relic": "Key",
+      "theme": "A once-closed path becomes reachable",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/03_ACCESS_KEY_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/03_ACCESS_KEY_SALE_MASTER_6000x7500.png",
+      "sha256": "dae108bdc4aa7c08c292fc3ff69e7beb25a026e2a3e4556d75cd98b5df4a9fb8"
+    },
+    {
+      "number": 4,
+      "slug": "hope",
+      "title": "HOPE",
+      "relic": "Lantern",
+      "theme": "Protecting the inner light through repair",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/04_HOPE_LANTERN_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/04_HOPE_LANTERN_SALE_MASTER_6000x7500.png",
+      "sha256": "cde9c0b108916c47fd140c6d21cad205b8b544312e172227af4d759d1708fee3"
+    },
+    {
+      "number": 5,
+      "slug": "time",
+      "title": "TIME",
+      "relic": "Clock",
+      "theme": "Rhythm and time reclaimed",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/05_TIME_CLOCK_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/05_TIME_CLOCK_SALE_MASTER_6000x7500.png",
+      "sha256": "269a1fd7b84b0572da035ad17bd30f3fc1ab44569a7e7674a00281c211978ebb"
+    },
+    {
+      "number": 6,
+      "slug": "beginning",
+      "title": "BEGINNING",
+      "relic": "Seed",
+      "theme": "Survival opening into new life",
+      "dimensions": [6000, 7500],
+      "preview": "WEB_PREVIEWS/06_BEGINNING_SEED_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/06_BEGINNING_SEED_SALE_MASTER_6000x7500.png",
+      "sha256": "f91ab2c3e4b5269bac35024335cfbeaa9b3a1f766568087c1d33f717939478d0"
+    }
   ]
 }

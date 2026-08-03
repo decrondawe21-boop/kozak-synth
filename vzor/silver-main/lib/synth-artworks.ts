@@ -2,7 +2,15 @@ import registrySource from "@/content/release-registry.json"
 
 export type SynthCollectionId = "the-way-back" | "animalia-core" | "relics-of-return" | "astra-mythica" | "temna-balada"
 export type SynthArtworkStatus = "concept" | "available" | "edition-pending"
-export type FingerprintScope = "local-source" | "supplied-master-record"
+export type FingerprintScope = "local-source" | "supplied-master-record" | "verified-master"
+
+export type LicenceTier = {
+  id: "personal" | "commercial" | "extended"
+  code: "P" | "C" | "X"
+  priceEur: number
+  editionSize: number
+  editionPattern: string
+}
 
 export type CollectionCommerce = {
   saleEnabled: boolean
@@ -10,6 +18,8 @@ export type CollectionCommerce = {
   price: number | null
   editionSize: number | null
   licenceIds: string[]
+  licenceTiers: LicenceTier[]
+  bundlePricesEur: Record<LicenceTier["id"], number>
   certificateTemplate: string
   requiredDecisions: string[]
 }
@@ -40,6 +50,7 @@ type RegistryCollection = {
   description: string
   recordUrl: string | null
   releaseState: string
+  resolutionClaim?: string
   commerce: CollectionCommerce
   artworks: RegistryArtwork[]
 }
@@ -51,6 +62,14 @@ type ReleaseRegistry = {
   operator: string
   canonicalApp: string
   canonicalUrlEnv: string
+  releaseAudit: {
+    releaseId: string
+    auditedAt: string
+    masterCount: number
+    previewCount: number
+    masterSha256Verified: boolean
+    publicMasters: boolean
+  }
   collections: RegistryCollection[]
 }
 
@@ -74,6 +93,7 @@ export const synthCollections: SynthCollection[] = releaseRegistry.collections.m
   tagline: collection.tagline,
   description: collection.description,
   releaseState: collection.releaseState,
+  resolutionClaim: collection.resolutionClaim,
   commerce: collection.commerce,
   recordUrl: collection.recordUrl ?? undefined,
 }))
@@ -111,6 +131,8 @@ export const isCollectionCommerceReady = (collection: SynthCollection) => {
     && Number.isInteger(commerce.editionSize)
     && Number(commerce.editionSize) > 0
     && commerce.licenceIds.length > 0
+    && commerce.licenceTiers.length === commerce.licenceIds.length
+    && commerce.licenceTiers.every((tier) => tier.priceEur > 0 && tier.editionSize > 0)
     && commerce.requiredDecisions.length === 0
 }
 

@@ -34,6 +34,7 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
   if (!artwork) notFound()
   const collection = getSynthCollection(artwork.collection)
   const canAcquire = canAcquireArtwork(artwork)
+  const hasVerifiedMaster = artwork.fingerprintScope === "verified-master"
 
   return (
     <SiteFrame>
@@ -60,8 +61,8 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
             <Link className="primary-action" href={`/checkout?artwork=${artwork.slug}`}>ACQUIRE · FROM €19 ↗</Link>
           ) : (
             <ElectricPanel className="synth-status-panel">
-              <strong>{artwork.status === "concept" ? "MASTER CONCEPT · NOT FOR SALE" : artwork.releaseStandard ? "RELEASE PREPARATION · EDITION PENDING" : "SALE MASTER · EDITION PENDING"}</strong>
-              <p>{artwork.status === "concept" ? "Final release preparation remains pending." : artwork.releaseStandard ? "Final retouch, upscale, colour-managed export and edition approval remain pending." : "Acquisition opens after edition size and certificate numbering are approved."}</p>
+              <strong>{artwork.status === "concept" ? "MASTER CONCEPT · NOT FOR SALE" : hasVerifiedMaster ? "SALE MASTER VERIFIED · CHECKOUT PENDING" : artwork.releaseStandard ? "RELEASE PREPARATION · EDITION PENDING" : "SALE MASTER · EDITION PENDING"}</strong>
+              <p>{artwork.status === "concept" ? "Final release preparation remains pending." : hasVerifiedMaster ? "The master and checksum are verified. Acquisition opens after legal, payment and private-delivery gates pass." : artwork.releaseStandard ? "Final retouch, upscale, colour-managed export and edition approval remain pending." : "Acquisition opens after edition size and certificate numbering are approved."}</p>
             </ElectricPanel>
           )}
         </Column>
