@@ -5,7 +5,7 @@ import { Column, Grid, Heading, Row, Text } from "@once-ui-system/core"
 import { notFound } from "next/navigation"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
-import { getSynthArtwork, getSynthCollection, synthArtworks } from "@/lib/synth-artworks"
+import { canAcquireArtwork, getSynthArtwork, getSynthCollection, synthArtworks } from "@/lib/synth-artworks"
 import { createSeoMetadata } from "@/lib/site"
 
 type ArtworkPageProps = { params: Promise<{ slug: string }> }
@@ -33,7 +33,8 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
   const artwork = getSynthArtwork(slug)
   if (!artwork) notFound()
   const collection = getSynthCollection(artwork.collection)
-  const canAcquire = artwork.status === "available"
+  const canAcquire = canAcquireArtwork(artwork)
+  const hasVerifiedMaster = artwork.fingerprintScope === "verified-master"
 
   return (
     <SiteFrame>
@@ -57,11 +58,11 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
             {artwork.verificationNote && <p className="synth-spec-note">{artwork.verificationNote}</p>}
           </ElectricPanel>
           {canAcquire ? (
-            <Link className="primary-action" href="/checkout">ACQUIRE · FROM €19 ↗</Link>
+            <Link className="primary-action" href={`/checkout?artwork=${artwork.slug}`}>ACQUIRE · FROM €19 ↗</Link>
           ) : (
             <ElectricPanel className="synth-status-panel">
-              <strong>{artwork.status === "concept" ? "MASTER CONCEPT · NOT FOR SALE" : artwork.releaseStandard ? "RELEASE PREPARATION · EDITION PENDING" : "SALE MASTER · EDITION PENDING"}</strong>
-              <p>{artwork.status === "concept" ? "Final release preparation remains pending." : artwork.releaseStandard ? "Final retouch, upscale, colour-managed export and edition approval remain pending." : "Acquisition opens after edition size and certificate numbering are approved."}</p>
+              <strong>{artwork.status === "concept" ? "MASTER CONCEPT · NOT FOR SALE" : hasVerifiedMaster ? "SALE MASTER VERIFIED · CHECKOUT PENDING" : artwork.releaseStandard ? "RELEASE PREPARATION · EDITION PENDING" : "SALE MASTER · EDITION PENDING"}</strong>
+              <p>{artwork.status === "concept" ? "Final release preparation remains pending." : hasVerifiedMaster ? "The master and checksum are verified. Acquisition opens after legal, payment and private-delivery gates pass." : artwork.releaseStandard ? "Final retouch, upscale, colour-managed export and edition approval remain pending." : "Acquisition opens after edition size and certificate numbering are approved."}</p>
             </ElectricPanel>
           )}
         </Column>

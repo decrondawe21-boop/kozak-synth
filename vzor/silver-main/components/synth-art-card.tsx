@@ -7,7 +7,7 @@ import { getSynthCollection, type SynthArtwork } from "@/lib/synth-artworks"
 const statusLabel = {
   concept: "MASTER CONCEPT",
   available: "AVAILABLE",
-  "edition-pending": "EDITION PENDING",
+  "edition-pending": "MASTER VERIFIED · SALE PENDING",
 }
 
 export default function SynthArtCard({ artwork }: { artwork: SynthArtwork }) {

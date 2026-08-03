@@ -1,7 +1,7 @@
 export const synthLicences = [
-  { id: "personal", number: "01", name: "Personal / Collector", price: 19, summary: "Personal display, screens and non-commercial prints." },
-  { id: "commercial", number: "02", name: "Commercial", price: 59, summary: "One business or campaign, up to 50,000 impressions." },
-  { id: "extended", number: "03", name: "Extended commercial", price: 179, summary: "Broader commercial use, up to 500,000 impressions." },
+  { id: "personal", number: "01", name: "Personal / Collector", price: 19, summary: "Personal display, screens and up to three non-commercial physical prints." },
+  { id: "commercial", number: "02", name: "Commercial", price: 59, summary: "Commercial use within the written licence, up to 5,000 physical units." },
+  { id: "extended", number: "03", name: "Extended commercial", price: 179, summary: "Extended commercial use within the written licence, up to 50,000 physical units." },
 ] as const
 
 export const synthProcess = [

@@ -1,0 +1,82 @@
+{
+  "brand": "KOZAK//SYNTH",
+  "collection": "ANIMALIA//CORE",
+  "tagline": "Instinct, rebuilt.",
+  "status": "sale_master",
+  "resolution_claim": "6K+ long edge",
+  "master_profile": {
+    "format": "PNG",
+    "color_space": "sRGB",
+    "bit_depth": 8,
+    "dpi": 300,
+    "upscale": "RealESRGAN_x4plus_anime_6B, 4x, cosine-blended overlapping tiles"
+  },
+  "artworks": [
+    {
+      "number": 1,
+      "slug": "pulse",
+      "title": "PULSE",
+      "animal": "Hummingbird",
+      "theme": "Energy and the decision to keep moving",
+      "dimensions": [8188, 4572],
+      "preview": "WEB_PREVIEWS/01_PULSE_HUMMINGBIRD_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/01_PULSE_HUMMINGBIRD_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "727f7db1e9f3b2d4447bd6b6f0f1afc8aebe131d9cd48a229542cd3db84d47ab"
+    },
+    {
+      "number": 2,
+      "slug": "vision",
+      "title": "VISION",
+      "animal": "Owl",
+      "theme": "Seeing clearly before acting",
+      "dimensions": [6712, 3748],
+      "preview": "WEB_PREVIEWS/02_VISION_OWL_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/02_VISION_OWL_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "2b92cc5b2e0b50873ab18d961b1bf90163f2ad2c246016176e3dd581a67f3b3c"
+    },
+    {
+      "number": 3,
+      "slug": "adaptation",
+      "title": "ADAPTATION",
+      "animal": "Fox",
+      "theme": "Intelligence, flexibility and survival",
+      "dimensions": [6692, 3760],
+      "preview": "WEB_PREVIEWS/03_ADAPTATION_FOX_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/03_ADAPTATION_FOX_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "3521f658a96488c7c6d97cd2cdaba1f4b706cbf0746531671de3158c587dc5f5"
+    },
+    {
+      "number": 4,
+      "slug": "renewal",
+      "title": "RENEWAL",
+      "animal": "Stag",
+      "theme": "Regrowth after loss",
+      "dimensions": [6688, 3764],
+      "preview": "WEB_PREVIEWS/04_RENEWAL_STAG_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/04_RENEWAL_STAG_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "b785efad5aab4c08c3476375d8cbd2e0789184766402b1655b022e0a404d2071"
+    },
+    {
+      "number": 5,
+      "slug": "endurance",
+      "title": "ENDURANCE",
+      "animal": "Sea turtle",
+      "theme": "Continuing across distance and time",
+      "dimensions": [6644, 3788],
+      "preview": "WEB_PREVIEWS/05_ENDURANCE_TURTLE_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/05_ENDURANCE_TURTLE_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "2b49d2b73c245950edad3ed6a9c7065684d9128599d9bb1d038b968dfe474d90"
+    },
+    {
+      "number": 6,
+      "slug": "belonging",
+      "title": "BELONGING",
+      "animal": "Wolf",
+      "theme": "Strength through connection",
+      "dimensions": [6708, 3752],
+      "preview": "WEB_PREVIEWS/06_BELONGING_WOLF_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/06_BELONGING_WOLF_SALE_MASTER_6K_LONG_EDGE.png",
+      "sha256": "b61c0c143412df18901849b88ad36a60d36bab26602b876983b3b9de221ee574"
+    }
+  ]
+}

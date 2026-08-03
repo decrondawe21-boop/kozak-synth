@@ -1,31 +1,86 @@
 {
   "brand": "KOZAK//SYNTH",
-  "collection": "TEMNÁ//BALADA",
-  "tagline": "Old legends do not sleep.",
-  "status": "release_preparation",
-  "verification_scope": "The SHA-256 values identify the supplied 1024 x 1536 source PNG files. No final sale-master binaries were present during web integration.",
-  "source_profile": {
-    "format": "PNG",
-    "color_mode": "24-bit RGB",
-    "dpi": 96,
-    "dimensions": [1024, 1536],
-    "orientation": "vertical",
-    "aspect_ratio": "2:3"
-  },
-  "planned_master_profile": {
+  "collection": "TEMNA//BALADA",
+  "display_name": "Temná balada",
+  "tagline": "Six Slavic female figures caught between warning, grief, desire and the light that leads astray.",
+  "status": "sale_master",
+  "aspect_ratio": "2:3 portrait",
+  "resolution_claim": "4096 x 6144 px",
+  "master_profile": {
     "format": "PNG",
     "color_space": "sRGB",
+    "icc_profile": "embedded sRGB IEC61966-2.1",
     "bit_depth": 8,
     "dpi": 300,
-    "dimensions": null,
-    "status": "decision_pending"
+    "print_size_inches": [13.65, 20.48],
+    "upscale": "UpscalerJS ESRGAN Medium, 4x, 256 px patches, 16 px context padding"
   },
   "artworks": [
-    { "number": 1, "slug": "bludicka-false-light", "title": "BLUDIČKA — SVĚTLO, KTERÉ LŽE", "theme": "Guidance that deliberately leads astray", "source_dimensions": [1024, 1536], "source_sha256": "03ce85cd2fc1a69bf4538ee2c13656e174f423072481c540179b2ddb86308711", "preview": "artworks/temna-balada/bludicka-false-light.webp" },
-    { "number": 2, "slug": "bosorka-thorn-heart", "title": "BOSORKA — SRDCE V TRNÍ", "theme": "Desire protected until protection becomes a prison", "source_dimensions": [1024, 1536], "source_sha256": "2e21941ffac8fe4d3e701b14489b53f1372f86879ca3b3c1604965676b1853a0", "preview": "artworks/temna-balada/bosorka-thorn-heart.webp" },
-    { "number": 3, "slug": "mora-empty-bed", "title": "MORA — U PRÁZDNÉ POSTELE", "theme": "Grief returning to a place where someone is missing", "source_dimensions": [1024, 1536], "source_sha256": "13debec6cacd85913a4ad1da66886536c427dff758299f695f6346045f8471e8", "preview": "artworks/temna-balada/mora-empty-bed.webp" },
-    { "number": 4, "slug": "polednice-noon-oath", "title": "POLEDNICE — POLEDNÍ PŘÍSAHA", "theme": "Judgment beneath the merciless noon sun", "source_dimensions": [1024, 1536], "source_sha256": "7b7fb8415a8675135e2440e3cdea90888b9d02f11c8db689783f072df213827a", "preview": "artworks/temna-balada/polednice-noon-oath.webp" },
-    { "number": 5, "slug": "bila-pani-eternal-waiting", "title": "BÍLÁ PANÍ — VĚČNÉ ČEKÁNÍ", "theme": "A promise surviving the person who made it", "source_dimensions": [1024, 1536], "source_sha256": "ab1fe4127d705d07692048710df1a06e8d349653d165300ef313c7510284f176", "preview": "artworks/temna-balada/bila-pani-eternal-waiting.webp" },
-    { "number": 6, "slug": "rusalka-bride-of-depths", "title": "RUSALKA — NEVĚSTA HLUBINY", "theme": "Longing suspended between the living world and the water below", "source_dimensions": [1024, 1536], "source_sha256": "b179fc93d715ce6897e599861db8dbae20d7fb080c499fd86348a3a4ceb760d7", "preview": "artworks/temna-balada/rusalka-bride-of-depths.webp" }
+    {
+      "number": 1,
+      "slug": "bludicka-false-light",
+      "title": "BLUDIČKA — SVĚTLO, KTERÉ LŽE",
+      "english_title": "BLUDIČKA — FALSE LIGHT",
+      "theme": "Guidance that deliberately leads astray.",
+      "dimensions": [4096, 6144],
+      "preview": "WEB_PREVIEWS/01_BLUDICKA_FALSE_LIGHT_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/01_BLUDICKA_FALSE_LIGHT_SALE_MASTER_4096x6144.png",
+      "sha256": "09b19f39d1727c0d1bf286c9f26630ceae7374c9d4c50cc10dc0f95eeb735fbe"
+    },
+    {
+      "number": 2,
+      "slug": "bosorka-thorn-heart",
+      "title": "BOSORKA — SRDCE V TRNÍ",
+      "english_title": "BOSORKA — THORN HEART",
+      "theme": "Desire protected until protection becomes a prison.",
+      "dimensions": [4096, 6144],
+      "preview": "WEB_PREVIEWS/02_BOSORKA_THORN_HEART_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/02_BOSORKA_THORN_HEART_SALE_MASTER_4096x6144.png",
+      "sha256": "55c6e9ff78fbd231cd908f43b774a48fbb35c99ba17542d4aaa6c0d495109415"
+    },
+    {
+      "number": 3,
+      "slug": "mora-empty-bed",
+      "title": "MORA — U PRÁZDNÉ POSTELE",
+      "english_title": "MORA — EMPTY BED",
+      "theme": "Grief returning to a place where someone is missing.",
+      "dimensions": [4096, 6144],
+      "preview": "WEB_PREVIEWS/03_MORA_EMPTY_BED_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/03_MORA_EMPTY_BED_SALE_MASTER_4096x6144.png",
+      "sha256": "0b37487f39e033cf3acc5cd68384fdf37520207a25e88d9aed1bb57dc889ab9c"
+    },
+    {
+      "number": 4,
+      "slug": "polednice-noon-oath",
+      "title": "POLEDNICE — POLEDNÍ PŘÍSAHA",
+      "english_title": "POLEDNICE — NOON OATH",
+      "theme": "Judgment beneath the merciless noon sun.",
+      "dimensions": [4096, 6144],
+      "preview": "WEB_PREVIEWS/04_POLEDNICE_NOON_OATH_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/04_POLEDNICE_NOON_OATH_SALE_MASTER_4096x6144.png",
+      "sha256": "f8785cad46ee20c84309b87a877ee138dc52cee67766b24280f73bcd9323c4b4"
+    },
+    {
+      "number": 5,
+      "slug": "bila-pani-eternal-waiting",
+      "title": "BÍLÁ PANÍ — VĚČNÉ ČEKÁNÍ",
+      "english_title": "BÍLÁ PANÍ — ETERNAL WAITING",
+      "theme": "A promise surviving the person who made it.",
+      "dimensions": [4096, 6144],
+      "preview": "WEB_PREVIEWS/05_BILA_PANI_ETERNAL_WAITING_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/05_BILA_PANI_ETERNAL_WAITING_SALE_MASTER_4096x6144.png",
+      "sha256": "f1889b24da5022e5192810c60788c3e7b533cdf3b8a442207568215dd1d3e8eb"
+    },
+    {
+      "number": 6,
+      "slug": "rusalka-bride-of-depths",
+      "title": "RUSALKA — NEVĚSTA HLUBINY",
+      "english_title": "RUSALKA — BRIDE OF DEPTHS",
+      "theme": "Longing suspended between the living world and the water below.",
+      "dimensions": [4096, 6144],
+      "preview": "WEB_PREVIEWS/06_RUSALKA_BRIDE_OF_DEPTHS_WEB_PREVIEW_1600.jpg",
+      "master": "SALE_MASTERS/06_RUSALKA_BRIDE_OF_DEPTHS_SALE_MASTER_4096x6144.png",
+      "sha256": "e6ef03455313c8c73b3574a58d6ea357873db12ae24f9fc5d0d921661a933b9d"
+    }
   ]
 }

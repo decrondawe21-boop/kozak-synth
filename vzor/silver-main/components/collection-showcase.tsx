@@ -31,6 +31,8 @@ export default function CollectionShowcase({
   const [activeIndex, setActiveIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const active = artworks[activeIndex]
+  const activePanelId = `${collection.id}-active-work`
+  const activeTabId = `${collection.id}-tab-${active.slug}`
   const reducedMotion = useMemo(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     [],
@@ -45,6 +47,13 @@ export default function CollectionShowcase({
   }, [artworks.length, paused, reducedMotion])
 
   const select = (index: number) => setActiveIndex((index + artworks.length) % artworks.length)
+  const selectAndFocus = (index: number) => {
+    const nextIndex = (index + artworks.length) % artworks.length
+    select(nextIndex)
+    window.requestAnimationFrame(() => {
+      document.getElementById(`${collection.id}-tab-${artworks[nextIndex].slug}`)?.focus()
+    })
+  }
 
   return (
     <section className={`synth-catalog-section synth-collection-chapter ${reverse ? "is-reverse" : ""}`} id={collection.id}>
@@ -56,7 +65,13 @@ export default function CollectionShowcase({
           onFocusCapture={() => setPaused(true)}
           onBlurCapture={() => setPaused(false)}
         >
-          <div className={`collection-showcase-visual protected-preview ${active.imageFit === "contain" ? "is-contain" : ""} ${active.surface === "dark" ? "is-dark-surface" : ""}`} key={active.slug}>
+          <div
+            className={`collection-showcase-visual protected-preview ${active.imageFit === "contain" ? "is-contain" : ""} ${active.surface === "dark" ? "is-dark-surface" : ""}`}
+            id={activePanelId}
+            role="tabpanel"
+            aria-labelledby={activeTabId}
+            key={active.slug}
+          >
             {active.imageFit === "contain" && (
               <Image
                 className="collection-showcase-backdrop"
@@ -75,8 +90,8 @@ export default function CollectionShowcase({
               priority={collection.number === "01"}
               sizes="(max-width: 920px) 100vw, 62vw"
             />
-            <div className="collection-showcase-shade" />
-            <span className="collection-showcase-watermark">KOZAK//SYNTH · PROTECTED PREVIEW</span>
+            <div className="collection-showcase-shade" aria-hidden="true" />
+            <span className="collection-showcase-watermark" aria-hidden="true">KOZAK//SYNTH · PROTECTED PREVIEW</span>
           </div>
 
           <Column className="collection-showcase-copy" gap="16">
@@ -114,13 +129,31 @@ export default function CollectionShowcase({
               className={`${index === activeIndex ? "is-active" : ""} ${artwork.imageFit === "contain" ? "is-contain" : ""} ${artwork.surface === "dark" ? "is-dark-surface" : ""}`.trim()}
               type="button"
               role="tab"
+              id={`${collection.id}-tab-${artwork.slug}`}
+              aria-controls={activePanelId}
               aria-selected={index === activeIndex}
+              tabIndex={index === activeIndex ? 0 : -1}
               aria-label={`Show ${artwork.title}`}
               onClick={() => select(index)}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowLeft") {
+                  event.preventDefault()
+                  selectAndFocus(index - 1)
+                } else if (event.key === "ArrowRight") {
+                  event.preventDefault()
+                  selectAndFocus(index + 1)
+                } else if (event.key === "Home") {
+                  event.preventDefault()
+                  selectAndFocus(0)
+                } else if (event.key === "End") {
+                  event.preventDefault()
+                  selectAndFocus(artworks.length - 1)
+                }
+              }}
               key={artwork.slug}
             >
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <Image src={artwork.image} alt="" fill sizes="140px" />
+              <Image src={artwork.image} alt="" aria-hidden="true" fill sizes="140px" />
               <strong>{artwork.title}</strong>
             </button>
           ))}

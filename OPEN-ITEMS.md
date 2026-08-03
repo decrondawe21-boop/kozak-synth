@@ -1,6 +1,6 @@
 # Open items before production
 
-Last reviewed: 1 August 2026.
+Last reviewed: 2 August 2026.
 
 ## Completed foundation
 
@@ -9,6 +9,11 @@ Last reviewed: 1 August 2026.
 - Central release registry is consumed directly by the storefront.
 - Protected preview deployment guard rejects public sale masters and artwork PNG masters.
 - Canonical URL is environment-driven; `art.dk-i.cz` is recorded as the redirect host.
+- Theme tokens now initialize before paint without the broken Once UI inline `ThemeInit` script.
+- Hero and collection covers are visible on the first render; the five homepage collection covers preload eagerly.
+- Collection carousels use keyboard-operable tabs, decorative thumbnails are hidden from assistive technology and the holographic surface no longer clones semantic content.
+- PNG application icons exist at 16, 32, 180, 192 and 512 px, alongside SVG, ICO and a maskable manifest icon.
+- The production build and a 390 px mobile smoke test pass without console errors or horizontal overflow.
 
 ## Release decisions — blocks every sale
 
@@ -68,6 +73,8 @@ These fields remain deliberately unset in `vzor/silver-main/content/release-regi
 ## Payments and delivery
 
 - Complete payment-provider KYB and verify supported settlement, refunds, sanctions screening and webhook specifications.
+- [MoonPay Commerce](https://www.moonpay.com/business/commerce) currently advertises crypto checkout, payment links, headless APIs and webhooks, but its public material does not confirm approval for this specific Czech company. [Production credentials remain unavailable until product approval](https://support.moonpay.com/en/articles/694414-managing-your-api-keys-domains-and-webhooks).
+- Do not substitute MoonPay Express Checkout for Commerce: [MoonPay's current general terms](https://www.moonpay.com/cs/legal/terms) explicitly state that Express Checkout is unavailable in the EEA.
 - Keep production payments disabled until signed webhook events pass end-to-end testing.
 - Store master files only in private object storage with backups and malware scanning.
 - Deliver short-lived signed URLs only after an idempotent confirmed-payment event.
