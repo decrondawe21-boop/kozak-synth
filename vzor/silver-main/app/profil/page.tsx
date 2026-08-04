@@ -5,13 +5,15 @@ import SiteFrame from "@/components/site-frame"
 import { createSeoMetadata } from "@/lib/site"
 import { getEditablePageByPath, getEditableSection } from "@/lib/site-content-db"
 
-export const metadata: Metadata = createSeoMetadata({
-  title: "Profil",
-  description:
-    "Profil Davida Kozáka: digitální identita, webový styl, AI nástroje a osobní způsob práce na veřejných projektech.",
-  keywords: ["osobní profil", "digitální identita", "AI nástroje", "David Kozák profil"],
-  path: "/profil",
-})
+export const metadata: Metadata = {
+  ...createSeoMetadata({
+    title: "Profil",
+    description: "Profil Davida Kozáka: digitální identita, webový styl, AI nástroje a osobní způsob práce na veřejných projektech.",
+    keywords: ["osobní profil", "digitální identita", "AI nástroje", "David Kozák profil"],
+    path: "/profil",
+  }),
+  robots: { index: false, follow: false },
+}
 
 export const dynamic = "force-dynamic"
 

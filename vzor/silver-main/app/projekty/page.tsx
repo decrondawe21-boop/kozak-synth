@@ -7,13 +7,15 @@ import { createSeoMetadata } from "@/lib/site"
 import { getEditablePageByPath, getEditableSection } from "@/lib/site-content-db"
 import { isProjectCategoryName, mergePublicProjects, projectCategories } from "@/resources/site-content"
 
-export const metadata: Metadata = createSeoMetadata({
-  title: "Projekty",
-  description:
-    "Projektový ekosystém Davida Kozáka: firemní weby, F-STUDIO, aplikace, AI bezpečnost, osobní profily a technické projekty.",
-  keywords: ["veřejné projekty", "projektový ekosystém", "F-STUDIO", "DKI", "AI bezpečnost"],
-  path: "/projekty",
-})
+export const metadata: Metadata = {
+  ...createSeoMetadata({
+    title: "Projekty",
+    description: "Projektový ekosystém Davida Kozáka: firemní weby, F-STUDIO, aplikace, AI bezpečnost, osobní profily a technické projekty.",
+    keywords: ["veřejné projekty", "projektový ekosystém", "F-STUDIO", "DKI", "AI bezpečnost"],
+    path: "/projekty",
+  }),
+  robots: { index: false, follow: false },
+}
 
 export const dynamic = "force-dynamic"
 

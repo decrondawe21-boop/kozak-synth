@@ -81,7 +81,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
               The site does not collect payment details, create a blockchain transaction or promise delivery while these gates remain open.
             </Text>
             <Row gap="12" wrap>
-              <Link className="primary-action" href="/kontakt">ASK ABOUT A RELEASE →</Link>
+              <Link className="primary-action" href="/contact">ASK ABOUT A RELEASE →</Link>
               <Link className="secondary-action" href="/collections">RETURN TO COLLECTIONS</Link>
             </Row>
           </Column>

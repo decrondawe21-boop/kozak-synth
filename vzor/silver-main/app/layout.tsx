@@ -12,6 +12,7 @@ import {
   siteKeywords,
   siteName,
   siteConfig,
+  socialImage,
   twitterCreator,
 } from "@/lib/site"
 import { fonts, onceUiTheme } from "@/resources/once-ui.config"
@@ -21,6 +22,7 @@ import "./globals.css"
 
 const siteUrl = getSiteUrl()
 const jsonLd = createJsonLd()
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim()
 
 const browserExtensionHydrationGuard = `
 (() => {
@@ -98,10 +100,10 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: createAbsoluteUrl("/opengraph-image"),
-        width: 1200,
-        height: 630,
-        alt: "KOZAK//SYNTH digital art archive",
+        url: createAbsoluteUrl(socialImage.path),
+        width: socialImage.width,
+        height: socialImage.height,
+        alt: socialImage.alt,
       },
     ],
   },
@@ -110,7 +112,7 @@ export const metadata: Metadata = {
     title: siteName,
     description: siteDescription,
     creator: twitterCreator,
-    images: [createAbsoluteUrl("/twitter-image")],
+    images: [{ url: createAbsoluteUrl(socialImage.path), alt: socialImage.alt }],
   },
   appleWebApp: {
     capable: true,
@@ -139,6 +141,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
+  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
   other: {
     "theme-color": "#070809",
     "color-scheme": "dark light",

@@ -5,15 +5,52 @@ import { notFound } from "next/navigation"
 import { Heading, Text } from "@once-ui-system/core"
 import ElectricPanel from "@/components/electric-panel"
 import SiteFrame from "@/components/site-frame"
-import { formatEur, synthFaq, synthLicences, synthProcess } from "@/lib/synth-content"
-import { createSeoMetadata, siteConfig } from "@/lib/site"
+import StructuredData from "@/components/structured-data"
+import { formatEur, synthCommonTermsId, synthFaq, synthLicences, synthProcess, synthProhibitedUses } from "@/lib/synth-content"
+import { createBreadcrumbJsonLd, createSeoMetadata, siteConfig } from "@/lib/site"
 
 type PageRecord = { title: string; kicker: string; intro: string; content: ReactNode }
 
 const pages: Record<string, PageRecord> = {
   licensing: {
     title: "RIGHTS, MADE LEGIBLE.", kicker: "LICENSING / WORKING TERMS", intro: "Every acquisition comes with a plain-language licence. Final production wording remains subject to Czech legal review.",
-    content: <>{synthLicences.map((licence) => <section key={licence.id}><h2>{licence.name} — {formatEur(licence.price)}</h2><p>{licence.summary}</p><p>No standalone resale, sublicensing, trademark registration, model training or NFT minting is granted. Any exclusivity or copyright assignment must be stated in a signed agreement.</p></section>)}<section><h2>1/1 contractual exclusivity</h2><p>The work is removed from future sale and will not be sold again by the operator. This is contractual exclusivity, not an automatic transfer of copyright.</p></section></>,
+    content: <>
+      <section className="synth-info-wide synth-licence-identifier-model">
+        <span>IDENTIFIER MODEL</span>
+        <h2>Each purchase keeps an immutable legal record.</h2>
+        <p>The licence type, accepted legal-text version, numbered edition and certificate are stored as separate identifiers. A later wording change receives a new semantic version; an existing order is never silently migrated.</p>
+        <p>Every tier incorporates common terms <code>{synthCommonTermsId}</code>. Checkout remains disabled until the final reviewed documents and their SHA-256 snapshots can be bound to each order.</p>
+      </section>
+      {synthLicences.map((licence) => <section className="synth-licence-scope" key={licence.id}>
+        <span>{licence.number} / {licence.editionRange}</span>
+        <h2>{licence.name} — {formatEur(licence.price)}</h2>
+        <p>{licence.summary}</p>
+        <dl className="synth-licence-identifiers">
+          <div><dt>Type ID</dt><dd><code>{licence.id}</code></dd></div>
+          <div><dt>Licence ID</dt><dd><code>{licence.licenceId}</code></dd></div>
+        </dl>
+        <h3>Permitted</h3>
+        <ul>{licence.permittedUses.map((item) => <li key={item}>{item}</li>)}</ul>
+        <h3>Tier boundaries</h3>
+        <ul>{licence.boundaries.map((item) => <li key={item}>{item}</li>)}</ul>
+      </section>)}
+      <section className="synth-info-wide synth-prohibited-uses">
+        <span>COMMON TERMS / EVERY TIER</span>
+        <h2>Prohibited uses</h2>
+        <p>These restrictions apply to Personal, Commercial and Extended Commercial licences.</p>
+        <ol>{synthProhibitedUses.map((rule) => <li key={rule.id}><code>{rule.id}</code><span>{rule.text}</span></li>)}</ol>
+      </section>
+      <section>
+        <span>CUSTOM / SIGNED AGREEMENT</span>
+        <h2>1/1 contractual exclusivity</h2>
+        <p>The work is removed from future sale and will not be sold again by the operator. This is contractual exclusivity, not an automatic transfer of copyright.</p>
+      </section>
+      <section>
+        <span>VERSIONING</span>
+        <h2>Rights stay attached to the order.</h2>
+        <p>The exact licence ID, common-terms ID, edition ID, certificate ID and accepted-document hash remain attached to the completed order. Invoices, certificates, admin records and payment webhooks must use those immutable identifiers.</p>
+      </section>
+    </>,
   },
   process: {
     title: "THE HUMAN IN THE LOOP.", kicker: "PROCESS / FOUR STAGES", intro: "AI expands the field of material. Human intent, selection and verification determine the finished work.",
@@ -57,6 +94,10 @@ export default async function InfoPage({ params }: { params: Promise<{ info: str
   const { info } = await params
   const page = pages[info]
   if (!page) notFound()
+  const breadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: "KOZAK//SYNTH", path: "/" },
+    { name: page.title, path: `/${info}` },
+  ])
 
-  return <SiteFrame><header className="synth-page-hero synth-info-hero"><Text as="p" variant="label-default-s" onBackground="brand-medium">{page.kicker}</Text><Heading as="h1" variant="display-strong-xl">{page.title}</Heading><Text as="p" variant="body-default-l" onBackground="neutral-medium">{page.intro}</Text></header><ElectricPanel className="synth-info-panel"><article>{page.content}</article><Link className="secondary-action" href="/">RETURN HOME</Link></ElectricPanel></SiteFrame>
+  return <SiteFrame><StructuredData id={`${info}-breadcrumbs-json-ld`} data={breadcrumbJsonLd} /><header className="synth-page-hero synth-info-hero"><Text as="p" variant="label-default-s" onBackground="brand-medium">{page.kicker}</Text><Heading as="h1" variant="display-strong-xl">{page.title}</Heading><Text as="p" variant="body-default-l" onBackground="neutral-medium">{page.intro}</Text></header><ElectricPanel className="synth-info-panel"><article>{page.content}</article><Link className="secondary-action" href="/">RETURN HOME</Link></ElectricPanel></SiteFrame>
 }

@@ -4,13 +4,15 @@ import SiteFrame from "@/components/site-frame"
 import { createSeoMetadata } from "@/lib/site"
 import { getEditablePageByPath, getEditableSection } from "@/lib/site-content-db"
 
-export const metadata: Metadata = createSeoMetadata({
-  title: "Kontakt",
-  description:
-    "Kontakt na Davida Kozáka pro web, osobní prezentaci, automatizaci, firemní systém a digitální projekt.",
-  keywords: ["kontakt David Kozák", "webová spolupráce", "digitální projekt", "automatizace"],
-  path: "/kontakt",
-})
+export const metadata: Metadata = {
+  ...createSeoMetadata({
+    title: "Kontakt",
+    description: "Kontakt na Davida Kozáka pro web, osobní prezentaci, automatizaci, firemní systém a digitální projekt.",
+    keywords: ["kontakt David Kozák", "webová spolupráce", "digitální projekt", "automatizace"],
+    path: "/kontakt",
+  }),
+  robots: { index: false, follow: false },
+}
 
 export const dynamic = "force-dynamic"
 

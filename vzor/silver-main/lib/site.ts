@@ -19,6 +19,12 @@ export const siteConfig = {
 
 export const productionUrl = siteConfig.primaryOrigin
 export const alternateProductionUrls = siteConfig.redirectHosts.map((host) => normalizeOrigin(host))
+export const socialImage = {
+  path: "/brand/kozak-synth-og.png",
+  width: 1536,
+  height: 1024,
+  alt: "KOZAK//SYNTH — curated digital art at synth.david-kozak.com",
+} as const
 
 const productionUrlCandidates = [productionUrl, ...alternateProductionUrls]
 
@@ -63,42 +69,133 @@ export const siteKeywords = [
 ]
 export const twitterCreator = "@DavidKozak"
 
-export function createJsonLd(path = "/") {
-  const url = createAbsoluteUrl(path)
+export function createJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${productionUrl}/#organization`,
+        name: siteConfig.operator,
+        url: productionUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: createAbsoluteUrl("/icons/icon-512.png"),
+          width: 512,
+          height: 512,
+        },
+        email: siteConfig.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Drážďanská 517/52",
+          addressLocality: "Ústí nad Labem",
+          postalCode: "400 07",
+          addressCountry: "CZ",
+        },
+        founder: {
+          "@id": `${productionUrl}/#artist`,
+        },
+        sameAs: ["https://david-kozak.com"],
+      },
+      {
+        "@type": "Person",
+        "@id": `${productionUrl}/#artist`,
+        name: "David Kozák",
+        url: "https://david-kozak.com",
+      },
+    ],
+  }
+}
+
+export function createWebsiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${productionUrl}/#website`,
+    name: siteName,
+    alternateName: "KOZAK SYNTH",
+    url: productionUrl,
+    inLanguage: "en",
+    description: siteDescription,
+    publisher: {
+      "@id": `${productionUrl}/#organization`,
+    },
+  }
+}
+
+const createBreadcrumbItems = (items: Array<{ name: string; path: string }>) => items.map((item, index) => ({
+  "@type": "ListItem",
+  position: index + 1,
+  name: item.name,
+  item: createAbsoluteUrl(item.path),
+}))
+
+export function createBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: createBreadcrumbItems(items),
+  }
+}
+
+export function createArtworkJsonLd({
+  collectionName,
+  imagePath,
+  slug,
+  story,
+  title,
+}: {
+  collectionName: string
+  imagePath: string
+  slug: string
+  story: string
+  title: string
+}) {
+  const pageUrl = createAbsoluteUrl(`/artwork/${slug}`)
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": `${productionUrl}/#website`,
-        name: siteName,
-        url: productionUrl,
-        inLanguage: "en",
-        description: siteDescription,
-        publisher: {
-          "@id": `${productionUrl}/#person`,
+        "@type": "VisualArtwork",
+        "@id": `${pageUrl}#artwork`,
+        name: title,
+        description: story,
+        artform: "Digital art",
+        artMedium: "AI-assisted digital art with human post-production",
+        creator: {
+          "@id": `${productionUrl}/#artist`,
         },
-      },
-      {
-        "@type": "Organization",
-        "@id": `${productionUrl}/#person`,
-        name: siteConfig.operator,
-        url: productionUrl,
-        sameAs: ["https://david-kozak.com"],
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${url}#webpage`,
-        url,
-        name: siteName,
         isPartOf: {
-          "@id": `${productionUrl}/#website`,
+          "@type": "CreativeWorkSeries",
+          name: collectionName,
+          url: createAbsoluteUrl("/collections"),
         },
-        about: {
-          "@id": `${productionUrl}/#person`,
+        image: {
+          "@id": `${pageUrl}#preview`,
         },
-        inLanguage: "en",
+        url: pageUrl,
+      },
+      {
+        "@type": "ImageObject",
+        "@id": `${pageUrl}#preview`,
+        contentUrl: createAbsoluteUrl(imagePath),
+        representativeOfPage: true,
+        caption: `${title} — protected preview from ${collectionName}`,
+        creditText: "KOZAK//SYNTH · David Kozák",
+        creator: {
+          "@id": `${productionUrl}/#artist`,
+        },
+        license: createAbsoluteUrl("/licensing"),
+        acquireLicensePage: createAbsoluteUrl("/licensing"),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: createBreadcrumbItems([
+          { name: siteName, path: "/" },
+          { name: "Collections", path: "/collections" },
+          { name: title, path: `/artwork/${slug}` },
+        ]),
       },
     ],
   }
@@ -107,16 +204,22 @@ export function createJsonLd(path = "/") {
 export function createSeoMetadata({
   description,
   keywords = [],
+  imagePath = socialImage.path,
+  imageAlt,
   path = "/",
   title,
 }: {
   description: string
   keywords?: string[]
+  imagePath?: string
+  imageAlt?: string
   path?: string
   title?: string
 }): Metadata {
   const canonical = createAbsoluteUrl(path)
   const metadataTitle = title ? `${title} | ${siteName}` : siteName
+  const usesDefaultSocialImage = imagePath === socialImage.path
+  const resolvedImageAlt = imageAlt ?? (usesDefaultSocialImage ? socialImage.alt : metadataTitle)
 
   return {
     title: title ?? siteName,
@@ -137,10 +240,9 @@ export function createSeoMetadata({
       description,
       images: [
         {
-          url: createAbsoluteUrl("/opengraph-image"),
-          width: 1200,
-          height: 630,
-          alt: metadataTitle,
+          url: createAbsoluteUrl(imagePath),
+          ...(usesDefaultSocialImage ? { width: socialImage.width, height: socialImage.height } : {}),
+          alt: resolvedImageAlt,
         },
       ],
     },
@@ -149,7 +251,7 @@ export function createSeoMetadata({
       title: metadataTitle,
       description,
       creator: twitterCreator,
-      images: [createAbsoluteUrl("/twitter-image")],
+      images: [{ url: createAbsoluteUrl(imagePath), alt: resolvedImageAlt }],
     },
     robots: {
       index: true,

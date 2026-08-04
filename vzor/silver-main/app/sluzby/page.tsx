@@ -5,13 +5,15 @@ import { createSeoMetadata } from "@/lib/site"
 import { getEditablePageByPath, getEditableSection } from "@/lib/site-content-db"
 import { services } from "@/resources/site-content"
 
-export const metadata: Metadata = createSeoMetadata({
-  title: "Služby",
-  description:
-    "Weby, identita, automatizace, digitální strategie a firemní systémy pro osobní značky, služby i veřejné projekty.",
-  keywords: ["webdesign služby", "automatizace", "digitální strategie", "firemní systémy"],
-  path: "/sluzby",
-})
+export const metadata: Metadata = {
+  ...createSeoMetadata({
+    title: "Služby",
+    description: "Weby, identita, automatizace, digitální strategie a firemní systémy pro osobní značky, služby i veřejné projekty.",
+    keywords: ["webdesign služby", "automatizace", "digitální strategie", "firemní systémy"],
+    path: "/sluzby",
+  }),
+  robots: { index: false, follow: false },
+}
 
 export const dynamic = "force-dynamic"
 
